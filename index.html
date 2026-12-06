@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>DINBO LAB Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap">
+<style>
+/* VOICE  a museum's online collection, for a small furniture lab's questions; read on an iPad in the Reading Room
+   IDEA   Vitra Design Museum's Collection Online: heavy geometric capitals, grey tiles mixed with object pictures, object records with a field table
+   PICTURE (colours follow Vitra Collection Online: white, black, pale grey) DINBO's own photographs: white-ground product cut-outs (NORY, DODO, LINO), an OKU room shot, workshop archive photos
+   COLOUR Vitra Collection Online: white ground, black ink, pale grey tiles #f5f5f5, greys for status and comparison
+   TYPE   Jost (Futura-like) 800 capitals for titles, Jost 300/400 for reading; Noto Sans KR for Hangul
+   LAYOUT stacked wordmark + nav; hero title left, picture right; a pick bar; a tile grid; file pages = plate, rule, title + record table, sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#000000,#f4f4f4);--mute:light-dark(#6e6e6e,#a0a0a0);--ln:light-dark(#dadada,#333333);--tile:light-dark(#f5f5f5,#1c1c1c);--plate:light-dark(#f5f5f5,#1c1c1c);--lit:light-dark(#ffffff,#262626);--brick:var(--ink);--rb:var(--ink);--open:light-dark(#9a9a9a,#7a7a7a);--fig:light-dark(#9c9c9c,#8a8a8a);--frame:light-dark(#c4c4c4,#4a4a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 18px/1.6 "Jost","Noto Sans KR",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:2px solid var(--open);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.disp{font-family:"Jost","Noto Sans KR",sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02}
+:lang(ko) .disp.k{font-weight:900;letter-spacing:-.03em}
+.lab{font-size:14px;font-weight:400;text-transform:uppercase;letter-spacing:.04em}
+.mute{color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(24px,3vw,env(safe-area-inset-left,0px));padding-right:max(24px,3vw,env(safe-area-inset-right,0px))}
+svg.pl{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding-block:20px}
+.logo{font-weight:700;font-size:21px;line-height:1.02;letter-spacing:-.01em}
+.logo button{display:block;text-align:left}
+.nav{display:flex;justify-content:center;gap:32px}
+.nav button{min-height:44px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;font-weight:400}
+.nav button.on{font-weight:700}
+.lang{display:flex;align-items:center;gap:4px;font-size:14px}
+.lang button{min-height:44px;min-width:28px;color:var(--mute);font-weight:400}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.view{display:none}.view.on{display:block;animation:fin .35s ease-out}
+@keyframes fin{from{opacity:0}}
+@media(max-width:640px){.nav{display:none}.hd{grid-template-columns:1fr auto}}
+</style>
+<header class="wrap hd">
+  <div class="logo"><button id="logo">DINBO<br>LAB.<br><span style="font-weight:400">Archive</span></button></div>
+  <nav class="nav"><button data-nav="files">Questions</button><button data-nav="study">Seat &amp; Back</button><button data-nav="about">About</button><button data-nav="pick">Pick one</button></nav>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ko">KR</button><span>/</span><button data-l="en">EN</button></div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,5vh,56px) 0 clamp(28px,4vh,44px)}
+.hero h1{font-size:clamp(40px,5.2vw,68px)}
+.hero p{margin-top:22px;font-size:18px;line-height:1.65;max-width:34em}
+.hero .img{aspect-ratio:4/3;background:var(--plate);position:relative;overflow:hidden}
+.hero .img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .img .cap{position:absolute;left:12px;bottom:10px;font-size:13px;background:color-mix(in srgb,var(--bg) 75%,transparent);padding:2px 8px}
+.pickbar{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:64px;padding:0 22px;border:1.5px solid var(--ink);font-size:18px;font-weight:400;transition:background .2s}
+.pickbar:hover{background:var(--tile)}
+.pickbar .ic{font-size:22px;display:inline-block}
+.pickbar.spin .ic{animation:sp .55s ease-in-out}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar2{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin:18px 0 22px;font-size:15px}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 16px;border:1px solid var(--ln);border-radius:999px;font-size:14px;font-weight:400;display:inline-flex;align-items:center;gap:8px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true] .dot{background:var(--bg)}.chips button[aria-pressed=true] .dot.wait{background:none;border-color:var(--bg)}
+.vt{display:flex;gap:4px}
+.vt button{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.vt button[aria-pressed=true]{color:var(--ink)}
+.vt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.vt button[data-v=grid] svg{fill:currentColor;stroke:none}
+.tile.gone{display:none}
+.qrows{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.qrows li button{display:grid;grid-template-columns:56px minmax(0,1fr) 200px 190px;gap:16px;align-items:baseline;width:100%;padding:18px 0;border-bottom:1px solid var(--ln);text-align:left;transition:background .15s}
+.qrows li button:hover{background:var(--tile)}
+.qrows .n{font-size:14px;color:var(--mute)}
+.qrows .t{font-size:19px;line-height:1.5;font-weight:400}
+.qrows .f{font-family:"Jost",sans-serif;font-weight:800;text-transform:uppercase;font-size:16px}
+.qrows .s{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.small-note{font-size:14px;margin:4px 0 0;text-align:right}
+@media(max-width:820px){.bar2{grid-template-columns:1fr auto}.chips{grid-column:1/-1;grid-row:2;justify-content:flex-start}.qrows li button{grid-template-columns:44px minmax(0,1fr)}.qrows .f,.qrows .s{grid-column:2}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(250px,auto);gap:16px;padding-bottom:16px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px 24px 22px;background:var(--tile);text-align:left;overflow:hidden;transition:transform .2s}
+.tile:active{transform:scale(.99)}
+.tile.flash{outline:3px solid var(--open);outline-offset:-3px}
+.tile h2{font-size:clamp(32px,3.3vw,44px)}
+.tile .q{font-size:19px;line-height:1.45;font-weight:400}
+.tile .st{display:flex;align-items:center;gap:8px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ink);flex:none}
+.dot.open{background:var(--open)}.dot.wait{background:none;border:1.5px solid var(--ink)}
+.tile.img{padding:0;background:radial-gradient(ellipse 70% 60% at 50% 42%,var(--lit) 0%,var(--plate) 72%);min-height:250px}
+.tile.img svg,.tile.img img{position:absolute;inset:0;width:100%;height:100%}
+.ph{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.ph.cover{object-fit:cover}
+.tile.img.white{background:#fff}
+.tile.sil-t{background:var(--tile)}
+.tile.sil-t svg.sil{position:absolute;inset:8% 6% 14%;width:88%;height:78%}
+.plate.silp{background:var(--tile);padding:24px 0 8px}
+.plate.silp svg.sil{display:block;width:100%;height:100%}
+.tplate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8% 8% 16%;background:var(--ink);color:var(--bg);text-align:left}
+.tplate p{font-family:"Noto Sans KR",sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,34px);line-height:1.5;max-width:22em}
+.plate .tplate{position:relative;height:100%}
+.studyt{justify-content:space-between}
+.studyt .minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.studyt .minis div{display:flex;flex-direction:column;gap:6px}
+.studyt .minis svg{width:100%;height:auto;aspect-ratio:480/520}
+.studyt h2{font-size:clamp(28px,2.6vw,36px)}
+.tile.img .cap{z-index:1;background:color-mix(in srgb,var(--bg) 70%,transparent);padding:2px 8px;border-radius:2px;left:12px;bottom:10px}
+.plate.white{background:#fff}
+.plate img{display:block;width:100%;height:100%;object-fit:contain}
+.plate img.cover{object-fit:cover}
+.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ws figure{margin:0}
+.ws img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--tile)}
+.ws figcaption{font-size:14px;margin-top:6px;color:var(--mute)}
+@media(max-width:600px){.ws{grid-template-columns:1fr 1fr}}
+.tile.img .cap{position:absolute;left:16px;bottom:12px;font-size:13px;color:var(--mute)}
+.tile.r2{grid-row:span 2}.tile.c2{grid-column:span 2;min-height:300px}
+.tile.quote{background:var(--ink);color:var(--bg)}
+.tile.quote .qwrap{transition:opacity .45s}.tile.quote.fade .qwrap{opacity:0}
+.tile.quote .bars{display:flex;gap:6px}.tile.quote .bars i{width:18px;height:2px;background:var(--bg);opacity:.35}.tile.quote .bars i.on{opacity:1}
+.tile.quote p{font-family:"Noto Sans KR",sans-serif;font-size:clamp(20px,2vw,24px);line-height:1.6;font-weight:500}
+.tile.quote .lab{opacity:.75}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.c2{grid-column:span 2}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.tiles{grid-template-columns:1fr;grid-auto-rows:auto}.tile.r2,.tile.c2{grid-row:auto;grid-column:auto}.tile.img{aspect-ratio:4/3}}
+</style>
+<main>
+<section class="view on" id="v-home"><div class="wrap">
+  <div class="hero">
+    <div><h1 class="disp">We had a few questions. Then a few more.</h1><p data-i="intro"></p></div>
+    <div class="img" id="heroimg"></div>
+  </div>
+  <button class="pickbar" id="pick"><span data-i="pick"></span><span class="ic" aria-hidden="true">⟳</span></button>
+  <div class="bar2"><span class="mute" data-i="count"></span>
+    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+    <div class="vt" role="group" aria-label="View"><button data-v="grid" aria-label="Grid view"><svg viewBox="0 0 20 20"><path d="M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z"/></svg></button><button data-v="list" aria-label="List view"><svg viewBox="0 0 20 20"><path d="M2 3h16M2 8h16M2 13h16M2 18h16"/></svg></button></div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <ol class="qrows" id="qrows" hidden></ol>
+  <p class="mute small-note">Not a complete study. An ongoing one.</p>
+
+
+<style>
+.study{margin-top:48px;padding-top:28px;border-top:1.5px solid var(--ink)}
+.study .hd2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.study h2{font-size:clamp(34px,4.2vw,56px)}
+.study .intro{font-size:18px;line-height:1.7;font-weight:400}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 18px}
+.tg{display:flex;gap:8px;flex-wrap:wrap}
+.tg button{min-height:44px;padding:0 18px;border:1px solid var(--ln);border-radius:999px;font-size:15px;font-weight:400}
+.tg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ch{background:var(--tile);padding:14px 14px 18px;display:flex;flex-direction:column}
+.ch svg{width:100%;height:auto;display:block;aspect-ratio:1200/1300}
+.ch .nm{font-family:"Jost",sans-serif;font-weight:800;font-size:30px;margin-top:6px}
+.ch dl{display:grid;grid-template-columns:1fr auto;margin:10px 0 0;font-size:15px}
+.ch dt,.ch dd{margin:0;padding:7px 0;border-top:1px solid var(--ln)}
+.ch dd{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+.ch dt{color:var(--mute)}
+.sv .fr{fill:var(--ink);transition:fill .3s,opacity .3s}
+.sv .pt{fill:var(--ink);transition:fill .3s}
+.sv.hl .pt{fill:var(--rb)}
+.sv.hl .fr{fill:var(--frame);opacity:1}
+.sv .dim{opacity:0;transition:opacity .35s}.sv.dm .dim{opacity:1}
+.sv .dim path{stroke:var(--ink);stroke-width:5;fill:none}
+.sv .dim text{font:500 44px "Jost",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--tile);stroke-width:12px}
+.sv .ang,.sv .fig{opacity:0;transition:opacity .35s}
+.sv.an .ang,.sv.fg .fig{opacity:1}
+.sv .ang line,.sv .ang path{stroke:var(--rb);stroke-width:7;fill:none}
+.sv .ang text{font:600 50px "Jost",sans-serif;fill:var(--rb);paint-order:stroke;stroke:var(--tile);stroke-width:14px}
+.sv .fig *{stroke:var(--fig);stroke-width:70;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.sv .fig circle{fill:var(--fig);stroke:none}
+.sv .floor{stroke:var(--mute);stroke-width:4}
+.ov{background:var(--tile);padding:16px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center}
+.ov svg{width:100%;height:auto;aspect-ratio:840/560}
+.ov .lg{display:grid;gap:10px;font-size:16px}
+.ov .lg span{display:flex;align-items:center;gap:10px}
+.ov .lg i{width:28px;height:8px;border-radius:4px;display:inline-block}
+.note2{font-size:14px;margin-top:12px}
+@media(max-width:820px){.chairs{grid-template-columns:1fr}.study .hd2,.ov{grid-template-columns:1fr}}
+</style>
+  <section class="study" id="study">
+    <div class="hd2"><div><span class="lab mute">Seat &amp; back study</span><h2 class="disp" style="margin-top:12px">Three ways to hold a body.</h2></div><p class="intro" data-i="studyIntro"></p></div>
+    <div class="ctl"><div class="tg" id="tgs"></div><div class="tg" id="mode"></div></div>
+    <div id="studyBody"></div>
+    <p class="note2 mute" data-i="studyNote"></p>
+  </section>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);padding:clamp(40px,7vh,80px) 0;border-top:1.5px solid var(--ink);margin-top:40px}
+.about h2{font-size:clamp(34px,4vw,52px)}
+.about .b p{margin:0 0 1em;font-size:19px;line-height:1.75}
+.about .motto{font-weight:700;font-size:20px}
+.about .cr{margin-top:28px;padding-top:14px;border-top:1px solid var(--ln)}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+</style>
+  <section class="about" id="about">
+    <div><span class="lab mute">On sitting</span><h2 class="disp" style="margin-top:14px">A Little Too Curious About Chairs.</h2></div>
+    <div class="b"><div data-i="aboutBody"></div><p class="motto" data-i="motto"></p><p class="lab mute cr">Studio Vein presents Reading Room — An invitation to stay</p></div>
+  </section>
+</div></section>
+
+<style>
+.back{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-size:16px;font-weight:400}
+.stick{position:fixed;left:0;right:0;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ln);transform:translateY(-100%);transition:transform .25s}
+.stick.on{transform:none}
+.stick .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px}
+.stick .nm{font-family:"Jost","Noto Sans KR",sans-serif;font-weight:800;text-transform:uppercase;font-size:20px;display:flex;align-items:baseline;gap:12px}
+.stick .nm small{font-weight:400;font-size:14px;color:var(--mute);text-transform:none}
+.stick .acts{display:flex;gap:6px}
+.stick .acts button{min-height:44px;padding:0 14px;border:1px solid var(--ln);border-radius:999px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;font-weight:400}
+.plate{background:radial-gradient(ellipse 55% 70% at 50% 40%,var(--lit) 0%,var(--plate) 75%);height:clamp(320px,50vh,460px);margin-top:8px}
+.credit{text-align:center;font-size:14px;margin:12px 0 22px}
+.rule{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1.5px solid var(--ln);border-bottom:1.5px solid var(--ln);min-height:60px;flex-wrap:wrap}
+.rule .acts{display:flex;gap:6px;flex-wrap:wrap}
+.rule .acts button{min-height:44px;padding:0 14px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;font-weight:400;border:1px solid var(--ln);border-radius:999px}
+.rule .acts button:hover{border-color:var(--ink)}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);padding:32px 0 8px}
+.rec h1{font-size:clamp(44px,5.6vw,76px)}
+.rec .sub{font-size:22px;margin-top:14px;font-weight:400;line-height:1.45}
+.rec .sub2{font-size:17px;margin-top:8px}
+.tbl{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,1.4fr);border-top:1px solid var(--ln)}
+.tbl dt,.tbl dd{margin:0;padding:13px 0;border-bottom:1px solid var(--ln);font-size:16px}
+.tbl dt{font-size:14px;text-transform:uppercase;letter-spacing:.04em;font-weight:400}
+.tbl dd{font-weight:400}
+.tbl .st{display:inline-flex;align-items:center;gap:8px}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);padding:30px 0;border-top:1px solid var(--ln)}
+.sec:first-of-type{margin-top:28px}
+.sec>.lab{padding-top:6px}
+.sec .lead{font-size:clamp(22px,2.2vw,27px);line-height:1.45;font-weight:500;letter-spacing:-.01em}
+.sec .desc{font-size:19px;line-height:1.75;margin-top:16px}
+.clip{padding:22px 0;border-bottom:1px solid var(--ln)}
+.clip:first-child{padding-top:0}
+.clip .qt{font-family:"Noto Sans KR",sans-serif;font-size:20px;line-height:1.7;font-weight:400}
+.clip .qt::before{content:"“";color:var(--rb);font-weight:700;margin-right:2px}
+.clip .tr{font-size:16px;margin-top:8px}
+.clip .src{margin-top:10px}
+.ql{margin:0;padding:0;list-style:none;counter-reset:q}
+.ql li{counter-increment:q;display:grid;grid-template-columns:48px minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--ln);font-size:18px;line-height:1.6;font-weight:400}
+.ql li::before{content:counter(q,decimal-leading-zero);font-size:14px;color:var(--mute);padding-top:4px}
+.ql .more{display:none}.ql.all .more{display:grid}
+.showall{min-height:48px;margin-top:8px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.refs{display:flex;flex-wrap:wrap;gap:8px}
+.refs span{border:1px solid var(--ln);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:400}
+.srcbar{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:72px;padding:0 24px;background:var(--ink);color:var(--bg);font-size:19px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;margin:12px 0 0}
+.relh{display:flex;justify-content:space-between;align-items:baseline;margin:56px 0 16px}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rel .tile{min-height:220px}
+.endnav{display:flex;justify-content:center;padding:36px 0 56px}
+.endnav button{min-height:56px;padding:0 28px;border:1.5px solid var(--ink);font-size:15px;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+@media(max-width:760px){.rec,.sec{grid-template-columns:1fr}.rel{grid-template-columns:1fr}}
+</style>
+<div class="stick" id="stick" aria-hidden="true"><div class="wrap"><span class="nm" id="sn"></span><div class="acts"><button id="sb">‹ All</button><button id="sp">‹</button><button id="sx">›</button></div></div></div>
+<section class="view" id="v-det"><div class="wrap" id="det"></div></section>
+</main>
+
+<style>
+.doc{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;display:none}
+.doc.on{display:block;animation:fin .3s ease-out}
+.doc .top{position:sticky;top:0;background:var(--bg);border-bottom:1.5px solid var(--ln);z-index:2}
+.doc .top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.paper{max-width:860px;margin:32px auto 56px}
+.tabs{display:flex;gap:24px;margin:22px 0 26px;border-bottom:1px solid var(--ln)}
+.tabs button{min-height:48px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.mail+.mail{margin-top:44px;padding-top:30px;border-top:1px solid var(--ln)}
+.mail .tbl{margin-bottom:22px}
+.mail p{margin:0 0 .95em;white-space:pre-line;line-height:1.9;font-size:18px;font-family:"Noto Sans KR","Jost",sans-serif;font-weight:400}
+mark{background:light-dark(#ececec,#2c2c2c);color:inherit;padding:1px 2px;border-bottom:2px solid var(--ink)}
+.note{font-size:15px;margin-bottom:22px}
+</style>
+<section class="doc" id="doc" role="dialog" aria-modal="true" aria-label="Source document">
+  <div class="top"><div class="wrap"><button class="back" id="docx">‹ <span data-i="backFile"></span></button><span class="lab mute" id="doct"></span></div></div>
+  <div class="wrap"><div class="paper" id="docp"></div></div>
+</section>
+
+<script>
+{
+const M1KO=`안녕하세요 교수님.
+저번 허먼밀러 행사장에서 인사드렸던 딘보의 장정도입니다.
+행사장에서 교수님과 나누었던 이야기가 기억에 남아 이렇게 다시 연락드리게 되었습니다.
+
+저희는 가구 브랜드를 운영하며 다양한 가구를 디자인하고 제작하고 있습니다. 그중에서도 의자는 저희가 가장 깊이 탐구하고 싶은 분야입니다.
+
+저희 브랜드가 꾸는 가장 큰 꿈 중 하나는 단순히 아름다운 의자를 만드는 것을 넘어, 인체에 대한 깊은 이해를 바탕으로 디자인과 기능이 완성도 있게 공존하는 의자를 만드는 것입니다.
+
+그러기 위해서는 디자인적인 접근만으로는 부족하다고 생각합니다. 인체역학, 인간 공학, 인체 측정학 등 의자를 설계하는 데 필요한 학문적 기반을 제대로 공부해 보고 싶습니다. 다만 어디서부터 어떻게 공부를 시작해야 할지 아직 막막한 부분이 있습니다.
+
+혹시 교수님께서 추천해 주실 만한 논문이나 서적, 학술자료 또는 참고할 만한 연구가 있을까요? 의자의 인체역학적 설계와 착석 자세, 신체 하중 분산, 장시간 착석 시 인체에 미치는 영향 등과 관련된 자료라면 더욱 좋겠습니다.
+
+앞으로 좋은 의자를 만들기 위해 꾸준히 공부하고 탐구해 나가겠습니다.
+감사합니다.
+장정도 드림.`;
+const R1KO=`장정도님,
+
+딘보 사이트에서 만드시는 제품들 잘 봤습니다.
+사무용 의자와 같이 목적이 있는 기능성 의자 보다는 다양한 환경에서 다양한 사용자가 여러 자세로 앉게되는 의자들로 보입니다. 사용자와 환경에 대한 예측이 어려워, 사무용 의자에 비해 학술적 근거를 기반으로 디자인 하기는 더 어려울 것 같습니다.
+
+대부분의 문헌 (책, 논문) 들은 생산성에 영향을 미치는 사무용 의자에 관한 내용들이어서 직접적으로 도움이 될 것 같지는 않습니다.
+
+제 생각에는 오랫동안 편한 의자로 알려져 있는 제품들을 많이 경험하고 평가하면서 공통점을 찾는 방법이 좋을 것 같습니다. 저는 개인적으로 Varier의 제품들이 다이슨 제품들처럼 기능 (편의, 건강)을 디자인에 잘 담았다는 생각을 합니다. 실제 사용해보면 좋은 자세를 유도하는 측면도 강해서 장시간 앉아있기도 좋습니다.
+
+순수 장시간 편의성만 보면 리클라이너 중에서 LaZboy 제품이 쿠션과 등판/좌판 움직임 등이 잘 되어있다고 느껴집니다.
+
+그리고 만약 사용자를 타겟팅 하는 제품을 생각하신다면 사용자의 신체치수를 잘 이용하셔야 하는데, 한국인 신체치수는 사이즈코리아 (https://sizekorea.kr/)에 잘 정리되어 있습니다. 신체치수를 제품 디자인에 어떻게 활용하는지에 대한 가이드도 찾으실 수 있습니다.
+
+향후 사무용 의자로도 제품군을 다양하게 구성할 예정이시면, 미국 정부기관의 가이드라인 (https://www.osha.gov/etools/computer-workstations/components/chairs)을 참고하시는 것도 좋습니다.
+
+도움이 되기를 바랍니다.
+신관섭 드림`;
+const M1EN=`At DINBO, our ambition is not simply to create beautiful chairs, but to develop furniture in which design and function coexist through a deeper understanding of the human body.
+
+We believe that meaningful chair design requires more than aesthetic consideration. It calls for an understanding of biomechanics, ergonomics, and anthropometry, as well as the relationship between physical structure and lived experience.
+
+As we continue to explore these disciplines, we are particularly interested in research concerning seated posture, body-weight distribution, prolonged sitting, and the physiological relationship between furniture and its users.
+
+We would value your recommendations on the academic literature and research methods that might guide our investigation.`;
+const R1EN=`Unlike task-specific office chairs, domestic furniture accommodates a broad range of users, environments, and sitting positions. Because these conditions are difficult to predict, establishing a design framework based strictly on academic evidence can be especially challenging.
+
+Much of the existing research focuses on office chairs and productivity, and may therefore have limited direct relevance to domestic furniture.
+
+A practical starting point may be to experience and evaluate chairs that have established reputations for comfort, identifying the characteristics they share.
+
+Varier offers an interesting example of how comfort, health-related function, and posture-supporting qualities can be integrated into design. La-Z-Boy recliners also provide useful references, particularly for their cushioning systems and the movement of their seats and backrests.
+
+For products intended for specific user groups, anthropometric measurements should inform the design process.
+
+Size Korea provides relevant population data and guidance on applying body measurements to product development. OSHA's workstation guidelines may also be useful should DINBO expand into office furniture.`;
+
+const M2K={
+ intro:`안녕하세요 교수님.
+딘보의 장정도입니다.
+어느덧 날이 많이 추워졌습니다. 서울은 새벽 기온이 영하까지 내려가더군요!
+
+보내주신 자료들을 잘 살펴보았습니다. 덕분에 의자를 디자인 할 때 어떤 관점에서 접근하고, 무엇을 기준으로 판단해야 할지 조금 더 구체적으로 생각해 볼 수 있었습니다.`,
+ prop:`저희는 가정용 의자를 설계하는 입장에서 가장 직관적으로 이해하기 쉬웠던 것은 르코르뷔지에의 모듈러(Modulor) 이론이었습니다. 모듈러는 인간의 신체 비례를 하나의 기준 체계로 삼아 황금비를 적용하고, 이를 건축과 가구의 치수로 연결하려는 시도라는 점에서 흥미로웠습니다.
+
+다만, 모듈러는 특정 신체 비례를 기반으로 한 설계 체계이지, 현대 한국인의 실제 인체치수 분포를 통계적으로 반영한 데이터는 아니라고 이해했습니다. 따라서 모듈러를 비례 설계의 출발점으로 활용하되, 실제 제품의 치수는 사이즈코리아의 인체치수 데이터와 비교하고 검증하는 방식이 적합하지 않을까 생각했습니다.
+
+이와 관련해 몇 가지 궁금한 점이 생겼습니다.
+
+Q1. 모듈러 이론과 실제 인체치수 데이터의 관계
+모듈러가 하나의 이상적인 신체 비례를 기준으로 치수를 도달하는 방식이라면, 실제 가정용 의자는 다양한 신체 조건을 가진 사용자들을 수용해야 하는데, 그렇다면 이러한 비례 체계와 실제 인체치수 데이터를 어떤 방식으로 연결하는 것이 합리적일까요?`,
+ comf:`이와 관련해 허먼밀러 행사 당시 교수님께서 말씀하셨던 내용도 기억에 깊이 남아있습니다. 어떤 자세로 앉는 것이 편안한지, 편안함의 기준은 시간과 상황, 심지어 그날의 기분에 따라서도 달라질 수 있다는 취지의 말씀이었는데, 그 말씀을 떠올리다 보니 한 가지 더 고민이 생겼습니다.
+
+사용자의 신체치수는 비교적 정량적으로 측정할 수 있지만, 편안함은 개인의 상태와 시간에 따라 계속 달라질 수 있다는 것이었고, 가구를 설계하는 입장에서 정량적인 휴먼 데이터와 개인마다 달라지는 주관적인 편안함 사이에 어떤 설계 기준을 두어야 할까요?
+
+그리고 폼(메모리 폼, 스폰지 등)은 시간의 연속성에 따른 변형은 결국 어떻게 보완할 수 있을까요?`,
+ mat:`Q2. 고정형 의자의 설계와 소재의 역할
+다양한 체형의 사용자가 이용하는 고정형 의자에서 어느 정도의 인체치수 수용 범위를 목표로 삼는 것이 적절할지 궁금합니다.
+
+한편, 저는 의자가 반드시 조절 기능을 갖춰야만 사용자의 신체에 적합해질 수 있는 것은 아니라고 생각합니다. 예를 들어 좌판의 쿠션 밀도와 탄성, 등받이의 곡률, 소재의 유연성, 프레임의 탄성 등을 통해 사용자의 체형에 맞춰 신체를 지지하는 방식도 가능하다고 생각합니다.
+
+이처럼 소재의 물성과 구조적 특성을 활용해 사용자의 신체를 지지하거나 자세를 유도하는 방법에 대해서는 바이오메디컬공학과 인간공학적 관점에서 이러한 접근이 실제로 신체적 부담을 줄이는 데 효과적인지도 여쭙고 싶습니다.`,
+ str:`Q3. 르코르뷔지에의 LC4 셰이즈 롱에 관한 질문
+개인적으로 인체공학적 의자를 찾아보면서 가장 흥미롭게 살펴본 제품 중 하나가 르코르뷔지에의 LC4 셰이즈 롱입니다.
+
+이 의자는 일반적인 고정형 의자와 달리 신체를 받치는 시트와 이를 지지하는 금속 프레임이 분리되는 구조를 갖고 있습니다. 시트의 위치를 금속 프레임 위에서 이동시켜 기대는 각도를 조절할 수 있고, 프레임에서 시트를 분리하면 곡선형 금속 파이프를 이용해 흔들의자처럼 사용할 수도 있습니다. 목 받침대 역시 신체에 맞춰 위치를 조절할 수 있도록 설계되어 있습니다.
+
+제가 흥미롭게 생각한 부분은 하나의 고정된 착석 자세를 제시하는 대신, 사용자가 원하는 각도와 자세를 선택할 수 있도록 구조 자체에 가변성을 부여했다는 점입니다.
+
+교수님께서는 LC4의 구조를 어떻게 생각하시는지도 궁금합니다. 이를 통해 교수님의 깊은 인사이트 관점에서 참고하기에 좋을 것 같아 여쭙습니다.
+
+특히 등받이와 좌판의 각도, 하체의 위치, 신체를 지지하는 면적과 압력 분포 등이 달라질 때 허리와 골반, 하체에 전달되는 부담은 어떻게 변화할까요?
+
+저희는 가구를 디자인할 때 형태와 비례를 중요하게 생각하지만, 앞으로는 그 형태가 실제 사용자의 신체와 어떻게 관계를 맺는지에 대해서도 더 깊이 이해하고 싶습니다. 교수님께서 저희와 같은 가정용 가구 브랜드를 운영하신다면 어떻게 설계하시고 프로토타입을 만드실지도 궁금합니다!`,
+ end:`바쁘시겠지만 편하실 때 의견 주시면 앞으로 제품을 개발하는 데 큰 도움이 될 것 같습니다.
+감사합니다.
+장정도 드림`};
+const M2E={
+ prop:`01 — Proportion and the Human Body
+Le Corbusier's Modulor offers an interesting approach to proportion, translating idealized bodily relationships into architectural and furniture dimensions. Yet the Modulor does not represent the statistical diversity of contemporary human bodies. Could such a proportional system serve as an initial design reference, while empirical anthropometric data from Size Korea is used to evaluate and refine actual product dimensions?`,
+ comf:`02 — Measuring Comfort
+Body dimensions can be measured and quantified, but comfort is subjective. The same person may experience a chair differently depending on posture, duration, physical condition, and circumstances. How can furniture designers establish meaningful criteria between measurable human data and the changing experience of comfort? And how should long-term changes in cushioning materials, including compression and deformation, be considered in the design process?`,
+ mat:`03 — The Role of Materials
+Must an ergonomically considered chair always rely on mechanical adjustment? We are interested in the possibility that material properties and structural characteristics—such as cushion density, resilience, backrest curvature, and frame flexibility—might enable a fixed chair to accommodate different bodies. How effective might these approaches be in reducing physical strain or supporting appropriate posture? What range of body dimensions should a fixed chair reasonably be designed to accommodate?`,
+ str:`04 — Structure as Adaptability
+Le Corbusier's LC4 Chaise Longue offers an alternative to the conventional fixed chair. Its relationship between a movable supporting structure and an independent frame allows the user to adjust their reclining position rather than conform to a single prescribed posture. How do changes in reclining angle, lower-limb position, contact area, and pressure distribution affect the loads experienced by the back, pelvis, and legs? What can a domestic furniture brand learn from such a structural approach?
+
+05 — From Research to Prototyping
+We have traditionally considered form, material, and proportion central to the design process. We now hope to understand more fully how these decisions interact with the human body. If you were developing a chair for domestic use, how would you approach its design, evaluation, and prototyping?`,
+ end:`Our goal is to develop a more informed relationship between the aesthetics of furniture and the experience of sitting.`};
+const M2KO=[M2K.intro,M2K.prop,M2K.comf,M2K.mat,M2K.str,M2K.end].join('\n\n');
+const M2EN=[M2E.prop,M2E.comf,M2E.mat,M2E.str,M2E.end].join('\n\n');
+
+const BQ=[
+ ['건축가님께서 오랜 시간 건축을 이어오시면서 중요하게 지켜온 건축적 태도는 무엇이며, 그러한 태도는 실제 건축물을 설계하고 구현하는 과정에서 어떻게 드러나는지 궁금합니다.','What architectural attitude have you held onto over the years, and how does it show when a building is designed and built?'],
+ ['‘영혼의 궤적’에서 다루신 ‘허정’과 ‘천년의 침묵’에서 이야기하는 비움과 적막을 인상 깊게 보았습니다. 건축에서 비움을 설계한다는 것은 단순히 공간을 비워두는 것과 어떻게 다르며, 건축가님께서는 비움을 통해 무엇을 남기고자 하시는지 궁금합니다.','How is designing emptiness different from simply leaving space empty, and what do you hope emptiness leaves behind?'],
+ ['하나의 디자인을 완성하는 과정에서 무엇을 더하고 무엇을 덜어낼지 판단하는 일은 쉽지 않을 것 같습니다. 형태와 기능, 조형적 욕구 사이에서 무엇을 남기고 무엇을 덜어낼지 어떤 기준으로 결정하시나요?','Between form, function and the urge to shape, how do you decide what stays and what goes?'],
+ ['건축과 가구는 모두 공간을 구성한다는 공통점이 있지만, 가구는 사람의 신체와 직접적으로 관계를 맺는다는 차이도 있습니다. 가구를 건축의 연장선으로 바라보시는지, 아니면 독립적인 조형 언어와 역할을 가진 존재로 바라보시는지 궁금합니다.','Furniture touches the body directly. Do you see it as an extension of architecture, or as a language of its own?'],
+ ['가구는 공간 안에 놓이는 순간 주변의 건축적 요소들과 관계를 맺게 됩니다. 가구가 공간에 지나치게 동화되면 존재감이 약해지고, 반대로 지나치게 강조되면 공간의 질서를 해칠 수도 있는데, 가구가 공간 안에서 어떤 존재감과 균형을 가져야 한다고 생각하시나요?','Too quiet and furniture disappears; too loud and it breaks the order of a room. What presence should it have?'],
+ ['건축은 사람의 동선과 시선, 행동을 유도하고 때로는 사람들 사이의 관계에도 영향을 미칩니다. 가구 역시 단순히 기능을 넘어 사람들의 행동 방식이나 관계까지 형성할 수 있다고 생각하시는지, 그렇다면 가구를 디자인하는 사람은 이러한 부분을 어디까지 고민해야 할까요?','Can furniture, like architecture, shape how people move and relate to each other? How far should a designer think about that?'],
+ ['딘보는 ‘가구는 태도’라는 모토를 바탕으로 가구를 만들어가고 있습니다. 가구 하나가 공간의 분위기를 만들고, 그 분위기는 하루를 바꾸는데, 그렇게 쌓인 하루는 삶을 만들어간다고 생각합니다. 브랜드가 자신만의 철학과 태도를 오랜 시간 일관되게 유지하기 위해 무엇을 가장 중요하게 생각해야 한다고 보시나요?','We believe one piece sets a mood, the mood changes a day, and days make a life. What matters most for a brand to keep its attitude over time?'],
+ ['‘영혼의 궤적’에서 다루신 ‘염치’라는 개념을 보며 디자인에도 책임과 윤리가 존재할 수 있겠다는 생각을 했습니다. 가구를 만드는 브랜드는 제품의 기능과 미적 완성도를 넘어 어디까지 책임을 가져야 한다고 생각하시나요?','A furniture brand consumes material and occupies space. Beyond function and beauty, how far does its responsibility go?'],
+ ['건축물과 가구 모두 시간이 흐르며 흔적과 변화를 받아들이게 되는데, 건축가님께서는 시간이 쌓이면서 가치가 깊어지는 디자인의 조건은 무엇이라고 생각하시나요?','Buildings and furniture both take on marks over time. What makes a design grow more valuable as time passes?'],
+ ['가구 브랜드가 제품을 지속적으로 만드는 것에서 나아가 사람들의 삶과 공간에 의미 있는 가치를 남기려면 무엇까지 고민하고 실천해야 한다고 생각하시나요?','Beyond making products, what must a furniture brand think about and practise to leave something meaningful in people’s lives and spaces?']
+];
+const M3KO=`안녕하세요, 배병길 건축가님! 가구 브랜드 딘보(dinbo)를 운영하고 있는 장정도입니다.
+
+저희는 ‘집은 삶의 예술, 가구는 태도’를 모토로 쓰임과 미학이 공존하는 가구를 만들어가는 가구 브랜드입니다. 가구를 단순히 기능을 수행하는 제품으로 바라보기보다, 공간을 구성하고 그 안에서 살아가는 사람들의 일상과 태도에 영향을 주는 요소라고 생각합니다. 가구 하나를 만든다는 것은 하나의 공간을 구성하는 일이며, 공간을 구성한다는 것은 결국 그 안에서의 삶을 형성하는 일과도 맞닿아 있다고 생각합니다.
+
+최근 건축가님의 저서 ‘영혼의 궤적’과 ‘천년의 침묵’을 접하며 건축을 바라보는 건축가님의 생각에 관심을 갖게 되었습니다. 특히, ‘영혼의 궤적’에서 다루는 염치와 허정, 그리고 ‘천년의 침묵’에서 이야기하는 비움과 적막에 관한 사유가 인상 깊었습니다.
+
+건축을 단순히 형태를 만드는 일이 아니라 자연과 인간, 시간 사이의 관계를 맺는 행위로 바라보는 관점이 저희가 가구를 고민하는 방향과도 맞닿아 있다고 느꼈습니다. 건축물은 홀로 존재하지 않고 거리와 광장, 사람들의 동선과 시선, 주변 환경과의 관계 속에서 의미를 얻는데, 가구 역시 마찬가지라고 생각합니다.
+
+딘보는 빠르게 완성되고 소비되는 이미지보다는 오랜 시간 머물며 질문을 던질 수 있는 디자인을 고민합니다. 하나의 제품에 담긴 생각과 선택들이 시간이 지나도 의미를 가질 수 있기를 바라며, 가구를 대하는 태도와 그 태도가 만들어내는 가치에 대해 꾸준히 질문하고 있습니다.
+
+실제로 만남을 가질 수 있을지 모르겠지만 꼭 여쭙고 싶은 질문 10가지를 뽑아봤습니다.
+
+${BQ.map((b,i)=>'Q'+(i+1)+'. '+b[0]).join('\n\n')}
+
+답변을 주실지 모르겠지만…. 용기내어 작성해봤습니다.
+긴 글 읽어주셔서 감사하며, 답변을 기다리겠습니다!
+
+감사합니다.
+딘보 장정도 드림.`;
+const M3EN=`Dear Byung-gil Bae,
+
+I run DINBO, a furniture brand built on the idea that a home is the art of living and furniture is an attitude. We see furniture not only as something that performs a function, but as part of how a space is formed and how people live in it.
+
+Reading your books, The Trajectory of the Soul and A Thousand Years of Silence, we were struck by your thoughts on restraint and stillness, emptiness and silence, and by your view of architecture as a relationship between nature, people and time. We felt it touched the way we think about furniture.
+
+We don’t know whether we can meet, but we chose ten questions we would love to ask.
+
+${BQ.map((b,i)=>'Q'+(i+1)+'. '+b[1]).join('\n\n')}
+
+We don’t know if you will reply, but we wrote with a little courage. Thank you for reading, and we look forward to hearing from you.
+
+Jungdo Jang, DINBO`;
+
+
+const SHIN={ko:'신관섭 교수',en:'Prof. Kwanseop Shin'},DIN={ko:'딘보 장정도',en:'Jungdo Jang, DINBO'},BAE={ko:'배병길 건축가',en:'Byung-gil Bae, architect'};
+const L={m1:{from:DIN,to:SHIN,ko:M1KO,en:M1EN,d:{ko:'첫 번째 편지',en:'First letter'}},r1:{from:SHIN,to:DIN,ko:R1KO,en:R1EN,d:{ko:'교수의 답장',en:'Reply'}},m2:{from:DIN,to:SHIN,ko:M2KO,en:M2EN,d:{ko:'두 번째 편지',en:'Second letter'}},m3:{from:DIN,to:BAE,ko:M3KO,en:M3EN,d:{ko:'건축가에게 보낸 편지',en:'Letter to an architect'}}};
+
+const T={
+ ko:{intro:'딘보는 가구를 만들기 전에 먼저 질문을 던집니다. 몸과 편안함, 비례와 소재, 그리고 우리가 살아가는 공간에 대하여. 이곳은 그 질문들과, 질문이 이어진 대화를 모아둔 작은 아카이브입니다.',
+  pick:'무엇을 볼지 모르겠다면, 질문 하나를 골라드릴게요',all:'전체',count:n=>`질문 파일 4개 · 보낸 질문 ${n}개`,
+  aboutBody:'<p>우리는 하루에도 수없이 앉습니다. 책을 읽고, 음악을 듣고, 누군가와 대화를 나누거나, 때로는 아무것도 하지 않은 채로.</p><p>어떤 질문은 대화로 이어졌고, 어떤 질문은 또 다른 질문을 낳았습니다. 여전히 답을 기다리는 질문들도 있습니다. 편하게 앉아, 둘러보세요.</p>',
+  motto:'집은 삶의 예술, 가구는 태도.',back:'모든 질문으로 돌아가기',backFile:'파일로 돌아가기',
+  st:{reply:'답장 받음',progress:'연구 진행 중',waiting:'답장을 기다리는 중'},
+  f:{no:'파일 번호',field:'분야',with:'주고받은 사람',letters:'편지',status:'상태',keys:'키워드'},
+  s:{q:'질문',arch:'Found in the archive',asked:'이 파일에서 던진 질문',refs:'관련 레퍼런스',more:'More questions this way'},
+  showAll:n=>`${n}개 모두 보기 +`,showLess:'접기 −',og:'원문',tr:'English',ed:'편집된 발췌',src:'Read source document',
+  credit:'DINBO 3D 모델의 정측면 실루엣. 검은 부분이 좌판과 등받이입니다.',creditSpace:'답장을 기다리는 파일',ws:'작업실에서',wsCap:['작업 기록 01 · DODO 프레임','작업 기록 02 · DODO 프레임','작업 기록 03 · DODO 프레임'],heroCap:'DINBO 작업실, 2026',studyIntro:'KAKU, KOBO, LINO. 같은 몸을 받치지만 좌판과 등받이가 만나는 방식은 모두 다릅니다. 버튼을 눌러 좌판과 등받이를 켜고, 각도를 재고, 사람을 앉혀보세요.',studyNote:'실루엣과 치수는 DINBO 3D 모델(GLB)을 정측면으로 투영해 얻었습니다. 단위 mm, 좌고는 좌판 앞쪽 윗면 기준입니다.',tgs:{hl:'좌판·등받이',an:'각도',fg:'사람 앉히기',dm:'치수'},modes:{side:'나란히',over:'겹쳐 보기'},m:{seat:'좌판 기울기',back:'등받이 기울기',open:'좌판–등받이 각도',sh:'좌고',sd:'좌판 깊이',h:'전체 높이'},ovNote:'엉덩이가 닿는 지점을 기준으로 세 의자의 좌판과 등받이를 겹쳤습니다.',quote:'편지에서',trNote:'건축가에게 보낸 편지의 영문은 STUDIO VEIN의 번역 초안입니다.',
+  from:'보낸 사람',to:'받는 사람',kind:'구분',pickA:'다른 질문',lettersN:n=>`${n}통`},
+ en:{intro:'Before DINBO makes furniture, we ask questions. About bodies, comfort, proportions, materials, and the spaces we live in. This is a small archive of those questions, and the conversations they started.',
+  pick:'Not sure where to start? Let us pick a question for you',all:'All',count:n=>`4 question files · ${n} questions sent`,
+  aboutBody:'<p>We sit countless times a day. To read, to listen to music, to talk with someone, or simply to do nothing at all.</p><p>Some questions led to conversations. Some led to further questions. Others are still waiting for answers. Take a seat, and look around.</p>',
+  motto:'A home is the art of living. Furniture is an attitude.',back:'Back to all questions',backFile:'Back to the file',
+  st:{reply:'Answer received',progress:'Research in progress',waiting:'Awaiting reply'},
+  f:{no:'File no.',field:'Field',with:'Correspondent',letters:'Letters',status:'Status',keys:'Keywords'},
+  s:{q:'The question',arch:'Found in the archive',asked:'Questions in this file',refs:'Related references',more:'More questions this way'},
+  showAll:n=>`Show all ${n} +`,showLess:'Show less −',og:'Original',tr:'English',ed:'Edited excerpt',src:'Read source document',
+  credit:'True side view of the DINBO 3D model. Seat and back in black.',creditSpace:'A file still waiting for a reply',ws:'From the workshop',wsCap:['Workshop record 01 · DODO frame','Workshop record 02 · DODO frame','Workshop record 03 · DODO frame'],heroCap:'DINBO workshop, 2026',studyIntro:'KAKU, KOBO, LINO. They hold the same body, but each meets it with a different seat and back. Switch the seat and back on, measure the angles, and sit someone down.',studyNote:'Silhouettes and measurements come from DINBO’s 3D models (GLB), projected in true side view. Millimetres; seat height taken at the front of the seat top.',tgs:{hl:'Seat & back',an:'Angles',fg:'Sit someone',dm:'Dimensions'},modes:{side:'Side by side',over:'Overlay'},m:{seat:'Seat tilt',back:'Back tilt',open:'Seat–back angle',sh:'Seat height',sd:'Seat depth',h:'Overall height'},ovNote:'The three seats and backs, overlaid at the point where the hips rest.',quote:'From the letters',trNote:'The English version of the letter to the architect is a draft translation by STUDIO VEIN.',
+  from:'From',to:'To',kind:'Document',pickA:'Another question',lettersN:n=>`${n} letter${n>1?'s':''}`}
+};
+
+const F=[
+ {k:'body',name:{en:'The Body',ko:'몸'},card:{en:'How do we sit?',ko:'우리는 어떻게 앉을까?'},st:'reply',field:{en:'Ergonomics, anthropometry',ko:'인간공학, 인체측정학'},with:SHIN,
+  keys:{en:'Biomechanics · Modulor · Size Korea',ko:'인체역학 · 모듈러 · 사이즈코리아'},
+  title:{en:'Can a chair begin with the body?',ko:'의자는 몸에서 시작될 수 있을까?'},
+  lead:{en:'We wanted to make chairs that understand the body, not only chairs that look good.',ko:'보기 좋은 의자를 넘어, 몸을 이해하는 의자를 만들고 싶었습니다.'},
+  desc:{en:'We asked an ergonomist where a furniture maker should begin. His answer was simpler than we expected: sit in many chairs known for comfort, and find what they share. Then a new question followed. Can an ideal proportion like Le Corbusier’s Modulor meet the real, varied bodies of the people who sit?',
+        ko:'가구를 만드는 사람은 어디서부터 공부해야 할지, 인간공학자에게 물었습니다. 돌아온 답은 생각보다 단순했습니다. 편하다고 알려진 의자에 많이 앉아보고, 그 공통점을 찾아보라는 것. 그리고 새로운 질문이 이어졌습니다. 르코르뷔지에의 모듈러 같은 이상적인 비례는, 실제로 앉는 서로 다른 몸들과 어떻게 만날 수 있을까요?'},
+  ex:[{l:'m1',ko:'인체역학, 인간 공학, 인체 측정학 등 의자를 설계하는 데 필요한 학문적 기반을 제대로 공부해 보고 싶습니다.',en:'We would like to properly study the foundations of chair design: biomechanics, ergonomics and anthropometry.'},
+      {l:'r1',ko:'오랫동안 편한 의자로 알려져 있는 제품들을 많이 경험하고 평가하면서 공통점을 찾는 방법이 좋을 것 같습니다.',en:'Experience and evaluate chairs with established reputations for comfort, and identify what they share.'}],
+  refs:{en:['Size Korea','OSHA chair guidelines','Varier','La-Z-Boy','Le Corbusier, Modulor'],ko:['사이즈코리아','OSHA 의자 가이드라인','Varier','La-Z-Boy','르코르뷔지에, 모듈러']},
+  qs:[{ko:'의자의 인체역학적 설계와 착석 자세, 신체 하중 분산, 장시간 착석이 몸에 미치는 영향을 공부하려면 어떤 자료부터 보면 좋을까요?',en:'Which literature should we read on chair biomechanics, seated posture, load distribution and prolonged sitting?'},
+      {ko:'모듈러를 비례 설계의 출발점으로 쓰고, 실제 치수는 사이즈코리아 데이터로 검증하는 방식은 합리적일까요?',en:'Could the Modulor be a starting point for proportion, with Size Korea data used to check real dimensions?'}],
+  src:['m1','r1','m2'],rel:['comfort','materials']},
+ {k:'comfort',name:{en:'Comfort',ko:'편안함'},card:{en:'What feels right?',ko:'무엇이 편안할까?'},st:'progress',field:{en:'Ergonomics',ko:'인간공학'},with:SHIN,
+  keys:{en:'Anthropometry · Seated posture · Cushion deformation',ko:'인체측정학 · 착석 자세 · 쿠션의 변형'},
+  title:{en:'Can comfort be measured?',ko:'편안함은 측정할 수 있을까?'},
+  lead:{en:'We can measure the human body, but can we measure comfort in the same way?',ko:'몸은 잴 수 있습니다. 그렇다면 편안함도 같은 방식으로 잴 수 있을까요?'},
+  desc:{en:'What feels comfortable may change with posture, time, physical condition, and even mood. And the cushion changes too, slowly giving way over the years. How should furniture respond to something so personal, and so changeable?',
+        ko:'편안함은 자세와 시간, 몸의 상태, 심지어 그날의 기분에 따라 달라집니다. 쿠션도 해를 거듭하며 조금씩 꺼집니다. 이렇게 개인적이고, 이렇게 변하는 감각에 가구는 어떻게 답해야 할까요?'},
+  ex:[{l:'m2',ko:'사용자의 신체치수는 비교적 정량적으로 측정할 수 있지만, 편안함은 개인의 상태와 시간에 따라 계속 달라질 수 있다',cut:1,en:'Body dimensions can be measured, but comfort keeps changing with a person’s condition and with time.'}],
+  refs:{en:['Anthropometry','Seated posture','Cushion deformation'],ko:['인체측정학','착석 자세','쿠션의 변형']},
+  qs:[{ko:'정량적인 휴먼 데이터와 사람마다 달라지는 주관적인 편안함 사이에, 어떤 설계 기준을 두어야 할까요?',en:'What design criteria can sit between measurable human data and the changing experience of comfort?'},
+      {ko:'메모리 폼이나 스펀지가 시간이 지나며 변형되는 것은 어떻게 보완할 수 있을까요?',en:'How should the long-term compression of foam be considered in design?'}],
+  src:['m2'],rel:['body','materials']},
+ {k:'materials',name:{en:'Materials',ko:'소재'},card:{en:'Can furniture adapt?',ko:'가구는 몸에 맞춰질 수 있을까?'},st:'progress',field:{en:'Ergonomics, biomedical engineering',ko:'인간공학, 바이오메디컬공학'},with:SHIN,
+  keys:{en:'Cushion density · Backrest curve · LC4 Chaise Longue',ko:'쿠션 밀도 · 등받이 곡률 · LC4 셰이즈 롱'},
+  title:{en:'Can a chair adapt without moving parts?',ko:'조절 장치 없이도 의자는 몸에 맞춰질 수 있을까?'},
+  lead:{en:'Must a chair rely on levers and mechanisms to fit different bodies?',ko:'의자는 꼭 레버와 조절 장치가 있어야만 서로 다른 몸에 맞을 수 있을까요?'},
+  desc:{en:'We believe a fixed chair can do more than it seems: through cushion density and resilience, the curve of a backrest, the give of a frame. Le Corbusier’s LC4 goes further. Its seat slides on the frame, so the sitter chooses the posture instead of being given one.',
+        ko:'우리는 고정된 의자도 생각보다 많은 일을 할 수 있다고 믿습니다. 쿠션의 밀도와 탄성, 등받이의 곡률, 프레임의 유연함만으로도요. 르코르뷔지에의 LC4는 한 걸음 더 나아갑니다. 시트가 프레임 위를 움직여, 정해진 자세 대신 앉는 사람이 자세를 고르게 합니다.'},
+  ex:[{l:'m2',ko:'저는 의자가 반드시 조절 기능을 갖춰야만 사용자의 신체에 적합해질 수 있는 것은 아니라고 생각합니다.',en:'Must an ergonomically considered chair always rely on mechanical adjustment?'},
+      {l:'m2',ko:'하나의 고정된 착석 자세를 제시하는 대신, 사용자가 원하는 각도와 자세를 선택할 수 있도록 구조 자체에 가변성을 부여했다는 점입니다.',en:'Instead of one prescribed posture, the structure itself lets the user choose their angle.'}],
+  refs:{en:['Cushion density & resilience','Backrest curvature','Le Corbusier, LC4 Chaise Longue'],ko:['쿠션 밀도와 탄성','등받이 곡률','르코르뷔지에, LC4 셰이즈 롱']},
+  qs:[{ko:'소재의 물성과 구조만으로 신체를 지지하는 방식이 실제로 몸의 부담을 줄일까요?',en:'Do material and structure alone really reduce physical strain?'},
+      {ko:'고정형 의자는 어느 정도의 체형 범위까지 수용하는 것을 목표로 해야 할까요?',en:'What range of body sizes should a fixed chair aim to fit?'},
+      {ko:'등받이 각도, 하체 위치, 지지 면적과 압력 분포가 바뀌면 허리, 골반, 하체의 부담은 어떻게 달라질까요?',en:'How do recline angle, leg position, contact area and pressure change the load on the back, pelvis and legs?'},
+      {ko:'교수님이 가정용 가구 브랜드를 운영하신다면, 어떻게 설계하고 프로토타입을 만드시겠어요?',en:'If you ran a domestic furniture brand, how would you design, evaluate and prototype a chair?'}],
+  src:['m2'],rel:['comfort','space']},
+ {k:'space',name:{en:'Space & Time',ko:'공간과 시간'},card:{en:'What makes it last?',ko:'무엇이 오래 남을까?'},st:'waiting',field:{en:'Architecture',ko:'건축'},with:BAE,
+  keys:{en:'Emptiness · Restraint · Presence · Time',ko:'비움 · 절제 · 존재감 · 시간'},
+  title:{en:'What makes furniture last?',ko:'무엇이 가구를 오래 남게 할까?'},
+  lead:{en:'A piece of furniture sets the mood of a room. The mood changes a day. And the days become a life.',ko:'가구 하나가 공간의 분위기를 만들고, 그 분위기는 하루를 바꾸며, 그렇게 쌓인 하루는 삶이 됩니다.'},
+  desc:{en:'Restraint and emptiness, presence and balance, value that deepens with time. We wrote to architect Byung-gil Bae, a student of Kim Chung-up, who trained under Le Corbusier, with ten questions. No reply has come yet. The questions still stand.',
+        ko:'절제와 비움, 존재감과 균형, 시간이 지날수록 깊어지는 가치. 르코르뷔지에의 제자 김중업에게서 배운 배병길 건축가에게 열 가지 질문을 보냈습니다. 아직 답장은 오지 않았습니다. 그래도 질문은 여전히 유효합니다.'},
+  ex:[{l:'m3',ko:'건축에서 말하는 절제와 비움은 가구 디자인에서 어떤 의미를 가질 수 있을지',cut:1,en:'What might restraint and emptiness in architecture mean for furniture design?'}],
+  refs:{en:['Byung-gil Bae, The Trajectory of the Soul','A Thousand Years of Silence','Kim Chung-up'],ko:['배병길, 『영혼의 궤적』','『천년의 침묵』','김중업']},
+  qs:BQ.map(b=>({ko:b[0],en:b[1]})),
+  src:['m3'],rel:['materials','body']}
+];
+
+const SIL={body:'kobo',comfort:'kaku',materials:'lino'};
+const chOf=k=>CH.find(c=>c.k===SIL[k]);
+function silSVG(c,pad){const v=c.vb,p=pad||0;return `<svg class="sil" viewBox="${v[0]-p} ${v[1]-p} ${v[2]+2*p} ${v[3]+2*p}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.name} silhouette"><line x1="${v[0]-p}" y1="${c.floor}" x2="${v[0]+v[2]+p}" y2="${c.floor}" stroke="var(--mute)" stroke-width="5"/>${c.frame.map(d=>`<path fill="var(--frame)" fill-rule="evenodd" d="${d}"/>`).join('')}<path fill="var(--ink)" fill-rule="evenodd" d="${c.seat}"/><path fill="var(--ink)" fill-rule="evenodd" d="${c.back}"/></svg>`}
+function spacePlate(){const f=F[3];return `<div class="tplate"><p>${esc(f.lead[lang])}</p></div>`}
+const phImg=(k)=>SIL[k]?silSVG(chOf(k),40):spacePlate();
+const objName=k=>SIL[k]?chOf(k).name:'';
+
+const CH=[
+ {k:'kaku',name:'KAKU',vb:[-343, -810, 670, 850],floor:0,col:'#000000',H:750.0,SH:442.0,SD:410.0,SF:-283.2,SR:126.8,xmax:266.8,
+  frame:['M-253.7,-455.5L-253.7,-442.5L-153.7,-442.5L-153.7,-458.5L-155.7,-462.0L-160.2,-465.0L-246.2,-465.0L-248.7,-464.0L-251.2,-462.0L-253.2,-458.5L-253.2,-456.0ZM263.3,-748.0L259.8,-750.0L173.8,-750.0L169.3,-747.5L166.8,-743.5L166.8,-674.0L164.3,-673.5L164.3,-670.5L163.8,-670.0L163.8,-667.5L166.3,-667.5L166.8,-667.0L166.8,-633.5L166.3,-633.0L160.8,-633.0L160.8,-630.5L160.3,-630.0L160.3,-627.0L166.3,-627.0L166.8,-626.5L166.8,-400.5L166.3,-400.0L122.3,-400.0L121.8,-399.5L-253.7,-399.5L-253.7,-9.5L-252.2,-5.0L-248.7,-1.5L-243.7,-0.0L-163.2,-0.0L-162.7,-0.5L-160.2,-0.5L-156.7,-2.5L-153.7,-7.0L-153.7,-349.5L-153.2,-350.0L166.3,-350.0L166.8,-349.5L166.8,-7.0L169.3,-3.0L173.8,-0.5L176.3,-0.0L257.3,-0.0L259.8,-0.5L264.3,-3.5L266.3,-7.0L266.8,-9.5L266.8,-740.5L266.3,-741.0L266.3,-743.5Z'],
+  seat:'M-283.2,-422.5L-283.2,-403.5L-282.2,-401.5L-278.2,-400.0L121.8,-400.0L125.3,-401.5L126.8,-405.0L126.3,-422.5L123.8,-429.0L119.8,-434.5L116.3,-437.5L110.3,-441.0L106.8,-442.0L-263.7,-442.0L-269.2,-440.0L-275.7,-435.5L-280.7,-429.0Z',
+  back:'M127.3,-703.5L121.8,-700.5L119.3,-696.0L117.8,-675.0L117.3,-674.5L117.3,-669.0L116.8,-668.5L116.8,-663.5L116.3,-663.0L116.3,-658.0L115.8,-657.5L115.8,-652.0L115.3,-651.5L115.3,-646.5L114.8,-646.0L114.8,-641.0L114.3,-640.5L114.3,-635.0L113.8,-634.5L113.8,-629.5L113.3,-629.0L113.3,-624.0L112.8,-623.5L112.8,-618.0L112.3,-617.5L112.3,-611.5L113.8,-608.0L116.3,-605.5L119.8,-604.0L143.3,-602.0L143.8,-601.5L150.8,-601.5L153.3,-602.5L157.3,-606.5L158.3,-609.0L159.8,-630.0L160.3,-630.5L160.3,-636.0L160.8,-636.5L160.8,-641.5L161.3,-642.0L161.3,-647.5L161.8,-648.0L161.8,-653.0L162.3,-653.5L162.3,-659.0L162.8,-659.5L162.8,-664.5L163.3,-665.0L163.3,-670.0L163.8,-670.5L163.8,-676.0L164.3,-676.5L164.3,-681.5L164.8,-682.0L164.8,-687.5L165.3,-688.0L165.3,-695.0L160.8,-700.0L156.8,-701.5L141.8,-702.5L141.3,-703.0L134.8,-703.0L134.3,-703.5Z',
+  S0:[-283.2, -442.0],S1:[96.9, -442.0],B0:[96.9, -442.0],B1:[120.0, -703.5]},
+ {k:'kobo',name:'KOBO',vb:[-386, -856, 771, 896],floor:0,col:'#8c8c8c',H:795.5,SH:442.0,SD:431.0,SF:-325.7,SR:105.3,xmax:325.3,
+  frame:['M287.8,-792.5L283.8,-794.5L281.3,-795.0L209.3,-795.0L212.3,-792.5L215.3,-787.5L215.8,-783.0L213.8,-774.5L212.8,-772.5L206.8,-748.5L204.3,-741.0L203.3,-735.5L202.3,-733.5L192.3,-694.5L191.3,-692.5L185.3,-668.5L182.8,-661.0L181.8,-655.5L180.8,-653.5L170.8,-614.5L169.8,-612.5L163.8,-588.5L161.3,-581.0L160.3,-575.5L159.3,-573.5L158.3,-568.0L152.3,-547.5L147.8,-529.0L145.8,-524.0L142.3,-520.0L137.8,-517.0L134.8,-516.5L138.8,-513.5L146.3,-504.0L149.8,-497.0L152.8,-488.0L153.3,-473.5L152.8,-473.0L151.8,-465.0L149.3,-460.0L148.8,-457.5L143.8,-449.0L140.3,-445.0L133.3,-439.0L123.8,-433.5L114.8,-430.5L105.3,-430.0L105.8,-427.5L105.8,-404.5L104.8,-402.0L102.3,-399.5L-322.7,-399.5L-324.7,-401.0L-324.7,-370.5L-323.2,-365.5L-320.2,-361.5L-314.7,-357.0L-311.2,-355.5L-305.7,-355.0L-305.2,-354.5L53.3,-354.5L53.8,-354.0L57.8,-354.0L65.3,-352.5L73.3,-350.0L85.3,-343.5L96.3,-334.5L101.3,-329.0L107.8,-319.5L110.8,-313.5L114.8,-302.5L116.3,-295.5L116.3,-291.5L116.8,-291.0L116.8,-148.0L116.3,-147.5L116.3,-144.0L114.8,-136.5L111.3,-125.0L108.8,-119.5L102.3,-108.5L97.3,-103.0L95.8,-100.5L89.8,-94.5L76.3,-85.0L62.3,-78.5L58.3,-78.0L52.3,-76.0L44.8,-75.5L44.3,-75.0L-306.7,-75.0L-309.2,-74.0L-311.2,-74.0L-314.7,-72.5L-320.2,-68.0L-323.2,-64.0L-324.7,-59.0L-324.7,0.0L324.8,0.0L324.8,-75.0L309.8,-75.0L309.3,-75.5L305.8,-75.5L295.3,-77.5L288.3,-79.5L272.8,-87.0L257.3,-98.0L251.3,-104.0L242.8,-115.0L235.3,-128.5L231.8,-138.0L230.3,-144.0L230.3,-146.5L228.8,-152.5L228.8,-156.0L228.3,-156.5L228.3,-162.0L227.8,-162.5L227.8,-660.5L228.3,-661.0L228.3,-668.0L230.8,-678.0L236.8,-690.5L243.3,-699.0L253.3,-708.0L256.3,-710.0L268.8,-716.0L278.8,-718.5L292.3,-719.0L292.3,-784.5L290.8,-789.0Z'],
+  seat:'M-325.7,-430.0L-325.7,-403.0L-322.7,-400.0L102.3,-400.0L104.3,-402.0L105.3,-404.5L105.3,-427.5L104.3,-432.5L99.3,-439.0L95.8,-441.0L90.8,-442.0L-311.2,-442.0L-311.7,-441.5L-315.2,-441.5L-320.7,-438.5L-325.2,-432.5Z',
+  back:'M208.8,-795.0L206.3,-795.5L177.8,-795.5L175.3,-795.0L170.3,-792.5L164.3,-786.5L163.3,-784.5L97.8,-541.5L97.3,-535.5L98.3,-531.5L100.3,-528.0L102.8,-525.5L106.8,-523.0L127.3,-518.0L129.3,-517.0L135.3,-517.0L137.8,-517.5L142.3,-520.5L145.3,-524.0L146.8,-527.5L215.3,-783.0L214.8,-787.5L211.8,-792.5Z',
+  S0:[-325.7, -442.0],S1:[71.2, -442.0],B0:[71.2, -442.0],B1:[166.2, -795.5]},
+ {k:'lino',name:'LINO',vb:[-448, -654, 902, 694],floor:0,col:'#cfcfcf',H:594.4,SH:336.9,SD:442.5,SF:-296.9,SR:145.6,xmax:394.2,
+  frame:['M339.1,-459.9L232.1,-248.9L231.1,-247.9L207.6,-259.4L189.6,-223.9L146.1,-234.4L140.1,-209.9L138.6,-209.4L132.1,-211.4L130.1,-211.4L123.6,-213.4L115.1,-214.9L108.6,-216.9L106.6,-216.9L100.1,-218.9L91.6,-220.4L85.1,-222.4L83.1,-222.4L76.6,-224.4L74.6,-224.4L68.1,-226.4L59.6,-227.9L53.1,-229.9L51.1,-229.9L44.6,-231.9L36.1,-233.4L29.6,-235.4L27.6,-235.4L21.1,-237.4L12.6,-238.9L6.1,-240.9L4.1,-240.9L-2.4,-242.9L-4.4,-242.9L-10.9,-244.9L-19.4,-246.4L-25.9,-248.4L-27.9,-248.4L-34.4,-250.4L-42.9,-251.9L-49.4,-253.9L-51.4,-253.9L-57.9,-255.9L-66.4,-257.4L-72.9,-259.4L-74.9,-259.4L-81.4,-261.4L-83.4,-261.4L-89.9,-263.4L-91.9,-263.4L-126.9,-271.9L-140.4,-245.4L-140.4,-244.4L-154.4,-216.9L-154.4,-215.9L-167.9,-189.4L-167.9,-188.4L-235.4,-51.4L-236.4,-50.4L-313.9,-50.4L-314.4,-50.9L-197.4,-288.4L-246.4,-299.9L-387.9,-12.9L-387.4,-5.4L-384.4,-1.9L-380.9,-0.4L351.6,-0.4L351.6,-25.4L339.6,-25.4L339.1,-25.9Z'],
+  seat:'M-293.4,-326.9L-296.9,-312.4L-294.4,-311.4L-286.4,-309.9L-279.9,-307.9L-277.9,-307.9L-273.4,-306.4L-271.4,-306.4L-264.9,-304.4L-262.9,-304.4L-256.4,-302.4L-254.4,-302.4L-249.9,-300.9L-247.9,-300.9L-217.9,-293.4L-215.9,-293.4L-194.4,-287.9L-192.4,-287.9L-177.4,-283.9L-168.9,-282.4L-145.4,-276.4L-136.9,-274.9L-121.9,-270.9L-113.4,-269.4L-98.4,-265.4L-89.9,-263.9L-66.4,-257.9L-57.9,-256.4L-42.9,-252.4L-34.4,-250.9L-19.4,-246.9L-10.9,-245.4L12.6,-239.4L21.1,-237.9L36.1,-233.9L44.6,-232.4L59.6,-228.4L68.1,-226.9L91.6,-220.9L100.1,-219.4L115.1,-215.4L123.6,-213.9L139.6,-209.9L145.6,-233.4L145.6,-234.4L142.6,-235.4L134.6,-236.9L128.1,-238.9L126.1,-238.9L121.6,-240.4L119.6,-240.4L113.1,-242.4L111.1,-242.4L104.6,-244.4L102.6,-244.4L98.1,-245.9L96.1,-245.9L66.1,-253.4L64.1,-253.4L42.6,-258.9L40.6,-258.9L25.6,-262.9L17.1,-264.4L-6.4,-270.4L-14.9,-271.9L-29.9,-275.9L-38.4,-277.4L-53.4,-281.4L-61.9,-282.9L-85.4,-288.9L-93.9,-290.4L-100.4,-292.4L-102.4,-292.4L-108.9,-294.4L-110.9,-294.4L-134.4,-300.4L-142.9,-301.9L-191.9,-313.9L-200.4,-315.4L-206.9,-317.4L-208.9,-317.4L-257.9,-329.4L-266.4,-330.9L-289.9,-336.9L-291.4,-336.9Z',
+  back:'M344.1,-594.4L341.6,-593.9L339.6,-591.9L336.1,-586.4L298.6,-511.4L297.6,-510.4L202.6,-321.9L201.6,-320.9L180.6,-278.4L180.1,-274.9L181.1,-273.4L230.6,-248.4L231.6,-248.9L245.1,-276.4L246.1,-277.4L260.1,-305.9L261.1,-306.9L274.6,-334.4L275.6,-335.4L289.6,-363.9L290.6,-364.9L304.6,-393.4L305.6,-394.4L394.1,-568.9L390.1,-571.4Z',
+  S0:[-296.9, -338.3],S1:[156.8, -232.0],B0:[156.8, -232.0],B1:[340.3, -594.4]}
+];
+const CV=[-540,-1220,1200,1300];
+const V=(a,b)=>[b[0]-a[0],b[1]-a[1]],U=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l]},DEG=180/Math.PI;
+function meas(c){const s=U(V(c.S1,c.S0)),b=U(V(c.B0,c.B1));
+  const seatT=Math.abs(Math.atan2(c.S1[1]-c.S0[1],c.S1[0]-c.S0[0])*DEG);
+  const backT=Math.abs(Math.atan2(c.B1[0]-c.B0[0],c.B0[1]-c.B1[1])*DEG);
+  const open=Math.acos(s[0]*b[0]+s[1]*b[1])*DEG;
+  return{seat:seatT,back:backT,open,s,b}}
+let tg={hl:1,an:0,fg:0,dm:0},smode='side';
+function chairSVG(c){const m=meas(c),J=c.S1,r=130;
+  const a0=[J[0]+m.s[0]*r,J[1]+m.s[1]*r],a1=[J[0]+m.b[0]*r,J[1]+m.b[1]*r];
+  const bis=U([m.s[0]+m.b[0],m.s[1]+m.b[1]]),lab=[J[0]+bis[0]*(r+80),J[1]+bis[1]*(r+80)];
+  const cr=m.s[0]*m.b[1]-m.s[1]*m.b[0];
+  const H=[J[0]-30,J[1]-60],K=[c.S0[0]+40,c.S0[1]-60],F=[c.S0[0]-40,-30],Sh=[H[0]+m.b[0]*440,H[1]+m.b[1]*440],Hd=[H[0]+m.b[0]*580,H[1]+m.b[1]*580];
+  const cls=['sv',tg.hl?'hl':'',tg.an?'an':'',tg.fg?'fg':'',tg.dm?'dm':''].join(' ');
+  const r5=v=>Math.round(v);
+  const xL=c.SF-70,xR=c.xmax+70,yS=-c.SH-110;
+  return `<svg class="${cls}" viewBox="${CV.join(' ')}" role="img" aria-label="${c.name} side silhouette">
+   <line class="floor" x1="${CV[0]}" y1="0" x2="${CV[0]+CV[2]}" y2="0"/>
+   ${c.frame.map(d=>`<path class="fr" fill-rule="evenodd" d="${d}"/>`).join('')}
+   <path class="pt" fill-rule="evenodd" d="${c.seat}"/><path class="pt" fill-rule="evenodd" d="${c.back}"/>
+   <g class="dim"><path d="M${xL},0V${-c.SH}M${xL-22},0H${xL+22}M${xL-22},${-c.SH}H${xL+22}"/><text x="${xL-14}" y="${-c.SH/2}" text-anchor="end">${r5(c.SH)}</text>
+    <path d="M${xR},0V${-c.H}M${xR-22},0H${xR+22}M${xR-22},${-c.H}H${xR+22}"/><text x="${xR+16}" y="${-c.H/2}">${r5(c.H)}</text>
+    <path d="M${c.SF},${yS}H${c.SR}M${c.SF},${yS-22}V${yS+22}M${c.SR},${yS-22}V${yS+22}"/><text x="${c.SF+20}" y="${yS-24}">${r5(c.SD)}</text></g>
+   <g class="ang"><line x1="${c.S0[0]}" y1="${c.S0[1]}" x2="${J[0]}" y2="${J[1]}"/><line x1="${c.B1[0]}" y1="${c.B1[1]}" x2="${J[0]}" y2="${J[1]}"/>
+    <path d="M${a0[0]},${a0[1]}A${r},${r} 0 0 ${cr>0?1:0} ${a1[0]},${a1[1]}"/><text x="${lab[0]}" y="${lab[1]}" text-anchor="middle">${Math.round(m.open)}°</text></g>
+   <g class="fig"><path d="M${F[0]},${F[1]}L${K[0]},${K[1]}L${H[0]},${H[1]}L${Sh[0]},${Sh[1]}"/><circle cx="${Hd[0]}" cy="${Hd[1]}" r="95"/></g></svg>`}
+function overSVG(){const r=c=>`translate(${-c.S1[0]},${-c.S1[1]})`;
+  return `<svg viewBox="-540 -440 840 560" role="img" aria-label="Seats and backs overlaid">
+   <circle cx="0" cy="0" r="14" fill="var(--ink)"/><text x="26" y="70" font-family="Jost,Noto Sans KR,sans-serif" font-size="30" fill="var(--mute)">hip</text>
+   ${CH.map(c=>`<g transform="${r(c)}"><path d="${c.seat}" fill="${c.col}" fill-opacity=".6" stroke="var(--ink)" stroke-width="4"/><path d="${c.back}" fill="${c.col}" fill-opacity=".6" stroke="var(--ink)" stroke-width="4"/></g>`).join('')}</svg>`}
+function study(){const t=T[lang];
+  $('#tgs').innerHTML=Object.keys(t.tgs).map(k=>`<button data-t="${k}" aria-pressed="${!!tg[k]}" ${smode==='over'?'disabled style="opacity:.35"':''}>${t.tgs[k]}</button>`).join('');
+  $('#mode').innerHTML=Object.keys(t.modes).map(k=>`<button data-m="${k}" aria-pressed="${smode===k}">${t.modes[k]}</button>`).join('');
+  if(smode==='side'){$('#studyBody').innerHTML=`<div class="chairs">${CH.map(c=>{const m=meas(c);return `<div class="ch">${chairSVG(c)}<span class="nm">${c.name}</span><dl><dt>${t.m.open}</dt><dd>${Math.round(m.open)}°</dd><dt>${t.m.seat}</dt><dd>${Math.round(m.seat)}°</dd><dt>${t.m.back}</dt><dd>${Math.round(m.back)}°</dd><dt>${t.m.sh}</dt><dd>${Math.round(c.SH)} mm</dd><dt>${t.m.sd}</dt><dd>${Math.round(c.SD)} mm</dd><dt>${t.m.h}</dt><dd>${Math.round(c.H)} mm</dd></dl></div>`}).join('')}</div>`}
+  else{$('#studyBody').innerHTML=`<div class="ov">${overSVG()}<div class="lg">${CH.map(c=>{const m=meas(c);return `<span><i style="background:${c.col};border:1px solid var(--ink)"></i><b style="font-family:Jost,sans-serif;font-weight:800">${c.name}</b><span class="mute">${t.m.open} ${Math.round(m.open)}°</span></span>`}).join('')}<p class="mute" style="margin:8px 0 0;font-size:15px">${t.ovNote}</p></div></div>`}
+  $$('#tgs [data-t]').forEach(b=>b.addEventListener('click',()=>{tg[b.dataset.t]=tg[b.dataset.t]?0:1;study()}));
+  $$('#mode [data-m]').forEach(b=>b.addEventListener('click',()=>{smode=b.dataset.m;study()}));
+}
+const QUOTES=[F[1].ex[0],F[0].ex[1],F[2].ex[0],F[3].ex[0]];
+
+let lang='ko';try{lang=localStorage.getItem('dl-lang')||'ko'}catch(e){}
+let cur=-1,docTab='og',showAll=false,qi=0;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=i=>String(i+1).padStart(2,'0');
+const oth=()=>lang==='ko'?'en':'ko';
+const dot=s=>`<span class="dot ${s==='progress'?'open':s==='waiting'?'wait':''}"></span>`;
+const nq=F.reduce((n,f)=>n+f.qs.length,0);
+
+function fileTile(i,extra=''){const f=F[i],t=T[lang];return `<button class="tile ${extra}" data-f="${i}"><div><span class="lab mute">File ${num(i)}</span><h2 class="disp" style="margin-top:10px">${esc(f.name.en)}</h2></div><div><p class="q">${esc(f.card[lang])}</p><span class="st mute" style="margin-top:12px">${dot(f.st)}${esc(t.st[f.st])}</span></div></button>`}
+function imgTile(i,extra){const f=F[i];return `<button class="tile img sil-t ${extra}" data-f="${i}" aria-label="${esc(f.name.en)}">${phImg(f.k)}<span class="cap">${SIL[f.k]?objName(f.k)+' · ':''}File ${num(i)} ${esc(f.name.en)}</span></button>`}
+function studyTile(){return `<button class="tile c2 studyt" id="stt"><div><span class="lab mute">Seat &amp; back study</span><h2 class="disp" style="margin-top:10px">Three ways to hold a body.</h2></div><div class="minis">${CH.map(c=>`<div>${silSVG(c,10)}<span class="lab">${c.name}</span></div>`).join('')}</div></button>`}
+function quoteInner(){const q=QUOTES[qi%QUOTES.length],m=L[q.l];return `<p>“${esc(q.ko)}${q.cut?'…':''}”</p><span class="lab" style="display:block;margin-top:14px">${esc(m.from[lang])} → ${esc(m.to[lang])}</span>`}
+function quoteTile(){return `<button class="tile quote" id="qt"><div style="display:flex;justify-content:space-between;width:100%;align-items:center"><span class="lab">${T[lang].quote}</span><span class="bars">${QUOTES.map((_,i)=>`<i class="${i===qi%QUOTES.length?'on':''}"></i>`).join('')}</span></div><div class="qwrap">${quoteInner()}</div></button>`}
+function nextQuote(){const el=$('#qt');if(!el)return;el.classList.add('fade');setTimeout(()=>{qi++;el.querySelector('.qwrap').innerHTML=quoteInner();el.querySelectorAll('.bars i').forEach((b,i)=>b.classList.toggle('on',i===qi%QUOTES.length));el.classList.remove('fade')},450)}
+let filt='all',view='grid';
+const ST=['reply','progress','waiting'];
+function chips(){const t=T[lang];$('#chips').innerHTML=[['all',t.all,''],...ST.map(s=>[s,t.st[s],dot(s)])].map(([k,l,d])=>`<button data-c="${k}" aria-pressed="${filt===k}">${d}${esc(l)}</button>`).join('');
+  $$('#chips [data-c]').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.c;home()}))}
+function rows(){const t=T[lang];let n=0;return F.flatMap((f,i)=>f.qs.map(q=>({f,i,q}))).map(r=>{n++;if(filt!=='all'&&r.f.st!==filt)return '';return `<li><button data-f="${r.i}"><span class="n">${String(n).padStart(2,'0')}</span><span class="t">${esc(r.q[lang])}</span><span class="f">${num(r.i)} ${esc(r.f.name.en)}</span><span class="s">${dot(r.f.st)}${esc(t.st[r.f.st])}</span></button></li>`}).join('')}
+
+function chrome(){
+  document.documentElement.lang=lang;
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+  $$('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];e.innerHTML=typeof v==='function'?v(nq):v});
+}
+function home(){
+  $('#heroimg').innerHTML=`<img src="img/hero-workshop.jpg" alt="DINBO workshop"><span class="cap">${T[lang].heroCap}</span>`;
+  const g=(i)=>filt!=='all'&&F[i].st!==filt?'gone':'';
+  $('#tiles').innerHTML=[fileTile(0,g(0)),fileTile(1,g(1)),imgTile(2,'r2'),fileTile(2,g(2)),fileTile(3,g(3)),imgTile(0,'r2'),quoteTile(),imgTile(3,''),studyTile()].join('');
+  $('#qrows').innerHTML=rows();
+  $('#tiles').hidden=view!=='grid';$('#qrows').hidden=view!=='list';
+  $$('.vt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+  chips();study();
+  $$('#tiles [data-f],#qrows [data-f]').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.f)));
+  $('#qt').addEventListener('click',nextQuote);
+  $('#stt').addEventListener('click',()=>$('#study').scrollIntoView({behavior:'smooth',block:'start'}));
+}
+function detail(){
+  const t=T[lang],f=F[cur],lim=3;
+  const clips=f.ex.map(e=>{const m=L[e.l];return `<div class="clip"><p class="qt">${esc(e.ko)}${e.cut?'…':''}”</p>${lang==='en'?`<p class="tr mute">${esc(e.en)}</p>`:''}<p class="src lab mute">${esc(m.from[lang])} → ${esc(m.to[lang])} · ${esc(m.d[lang])} · ${t.ed}</p></div>`}).join('');
+  $('#det').innerHTML=`
+   <button class="back" id="bk">‹ ${t.back}</button>
+   <div class="plate silp">${phImg(f.k)}</div>
+   <p class="credit mute">${SIL[f.k]?objName(f.k)+' — '+t.credit:t.creditSpace}</p>
+   <div class="rule"><span class="lab mute">DINBO LAB. / Question file ${num(cur)} of ${num(F.length-1)}</span>
+     <div class="acts"><button id="pv" ${cur===0?'disabled style="opacity:.3"':''}>‹ Prev</button><button id="nx" ${cur===F.length-1?'disabled style="opacity:.3"':''}>Next ›</button><button id="rnd">⟳ ${t.pickA}</button></div></div>
+   <div class="rec">
+     <div><h1 class="disp">${esc(f.name.en)}</h1><p class="sub">${esc(f.title[lang])}</p><p class="sub2 mute">${esc(f.title[oth()])}</p></div>
+     <dl class="tbl">
+       <dt class="mute">${t.f.no}</dt><dd>DL-${num(cur)}</dd>
+       <dt class="mute">${t.f.field}</dt><dd>${esc(f.field[lang])}</dd>
+       <dt class="mute">${t.f.with}</dt><dd>${esc(f.with[lang])}</dd>
+       <dt class="mute">${t.f.letters}</dt><dd>${t.lettersN(f.src.length)}</dd>
+       <dt class="mute">${t.f.status}</dt><dd><span class="st">${dot(f.st)}${esc(t.st[f.st])}</span></dd>
+       <dt class="mute">${t.f.keys}</dt><dd>${esc(f.keys[lang])}</dd>
+     </dl>
+   </div>
+   <div class="sec"><span class="lab mute">${t.s.q}</span><div><p class="lead">${esc(f.lead[lang])}</p><p class="desc mute">${esc(f.desc[lang])}</p></div></div>
+   <div class="sec"><span class="lab mute">${t.s.arch}</span><div>${clips}</div></div>
+   <div class="sec"><span class="lab mute">${t.s.asked}</span><div><ol class="ql ${showAll?'all':''}">${f.qs.map((q,i)=>`<li class="${i>=lim?'more':''}">${esc(q[lang])}</li>`).join('')}</ol>${f.qs.length>lim?`<button class="showall" id="sa">${showAll?t.showLess:t.showAll(f.qs.length)}</button>`:''}</div></div>
+   <div class="sec"><span class="lab mute">${t.s.refs}</span><div class="refs">${f.refs[lang].map(r=>`<span>${esc(r)}</span>`).join('')}</div></div>
+   <button class="srcbar" id="srcb"><span>${t.src}</span><span aria-hidden="true">↗</span></button>
+   <div class="relh"><span class="lab mute">${t.s.more}</span></div>
+   <div class="rel">${f.rel.map(k=>fileTile(F.findIndex(x=>x.k===k))).join('')}</div>
+   <div class="endnav"><button id="ba">‹ ${t.back}</button></div>`;
+  $('#sn').innerHTML=`${num(cur)} ${esc(f.name.en)} <small>${esc(f.title[lang])}</small>`;
+  $('#bk').addEventListener('click',goHome);$('#ba').addEventListener('click',goHome);
+  $('#pv').addEventListener('click',()=>open(cur-1));$('#nx').addEventListener('click',()=>open(cur+1));
+  $('#rnd').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*F.length)}while(i===cur);open(i)});
+  $('#sa')?.addEventListener('click',()=>{showAll=!showAll;detail()});
+  $('#srcb').addEventListener('click',openDoc);
+  $$('#det .rel [data-f]').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.f)));
+}
+function open(i){if(i<0||i>=F.length)return;cur=i;showAll=false;$('#v-home').classList.remove('on');const v=$('#v-det');v.classList.remove('on');void v.offsetWidth;v.classList.add('on');detail();window.scrollTo({top:0})}
+function goHome(){cur=-1;closeDoc();$('#stick').classList.remove('on');$('#v-det').classList.remove('on');$('#v-home').classList.add('on');home();window.scrollTo({top:0})}
+
+function mailHTML(k,w,marks){
+  const t=T[lang],m=L[k];let body=esc(w==='ko'?m.ko:m.en);
+  marks.forEach(s=>{const e=esc(s),i=body.indexOf(e);if(i>-1)body=body.slice(0,i)+'<mark>'+e+'</mark>'+body.slice(i+e.length)});
+  return `<div class="mail"><dl class="tbl"><dt class="mute">${t.kind}</dt><dd>${esc(m.d[lang])}</dd><dt class="mute">${t.from}</dt><dd>${esc(m.from[lang])}</dd><dt class="mute">${t.to}</dt><dd>${esc(m.to[lang])}</dd></dl>${body.split(/\n\s*\n/).map(p=>'<p>'+p.trim()+'</p>').join('')}</div>`;
+}
+function renderDoc(){
+  const t=T[lang],f=F[cur];
+  $('#doct').textContent=`Source document — File ${num(cur)}`;
+  $('#docp').innerHTML=`<h2 class="disp" style="font-size:clamp(34px,4vw,52px)">${esc(f.name.en)}</h2><p class="sub" style="font-size:20px;margin-top:10px;font-weight:400">${esc(f.title[lang])}</p>
+   <div class="tabs" role="tablist"><button role="tab" data-t="og" aria-selected="${docTab==='og'}">${t.og}</button><button role="tab" data-t="tr" aria-selected="${docTab==='tr'}">${t.tr}</button></div>
+   ${docTab==='tr'&&f.k==='space'?`<p class="note mute">${t.trNote}</p>`:''}
+   ${f.src.map(k=>mailHTML(k,docTab==='og'?'ko':'en',docTab==='og'?f.ex.map(e=>e.ko):[])).join('')}`;
+  $$('#docp [data-t]').forEach(b=>b.addEventListener('click',()=>{docTab=b.dataset.t;renderDoc()}));
+}
+function openDoc(){docTab=lang==='en'?'tr':'og';renderDoc();const d=$('#doc');d.classList.add('on');d.scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>{const m=d.querySelector('mark');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})},250)}
+function closeDoc(){$('#doc').classList.remove('on');document.body.style.overflow=''}
+$('#docx').addEventListener('click',closeDoc);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#doc').classList.contains('on'))closeDoc();else if(cur>-1)goHome()}});
+
+function setLang(l){lang=l;try{localStorage.setItem('dl-lang',l)}catch(e){}const y=window.scrollY;chrome();home();if(cur>-1)detail();if($('#doc').classList.contains('on'))renderDoc();window.scrollTo({top:y})}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+$('#logo').addEventListener('click',goHome);
+let last=-1;
+function pick(){const b=$('#pick');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
+  let i;do{i=Math.floor(Math.random()*F.length)}while(i===last);last=i;
+  const c=document.querySelector(`#tiles .tile[data-f="${i}"]:not(.img)`);if(c){c.classList.add('flash');c.scrollIntoView({block:'center',behavior:'smooth'})}
+  setTimeout(()=>open(i),600)}
+$('#pick').addEventListener('click',pick);
+$$('[data-nav]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.nav;if(cur>-1)goHome();if(n==='pick'){window.scrollTo({top:0});pick()}else setTimeout(()=>(n==='about'?$('#about'):n==='study'?$('#study'):$('#tiles')).scrollIntoView({behavior:'smooth',block:'start'}),50)}));
+
+$$('.vt button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.v;home()}));
+setInterval(()=>{if(cur<0&&!document.hidden)nextQuote()},7000);
+addEventListener('scroll',()=>{const on=cur>-1&&window.scrollY>520;const s=$('#stick');s.classList.toggle('on',on);s.setAttribute('aria-hidden',!on)},{passive:true});
+$('#sb').addEventListener('click',goHome);$('#sp').addEventListener('click',()=>open(cur-1));$('#sx').addEventListener('click',()=>open(cur+1));
+/* Exhibition idle reset: 90 s without input returns to the home screen in Korean */
+let idle;const poke=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(cur>-1)goHome();if(lang!=='ko')setLang('ko');window.scrollTo({top:0})},90000)};
+['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,poke,{passive:true}));$('#doc').addEventListener('scroll',poke,{passive:true});
+chrome();home();poke();
+}
+</script>
+</body>
+</html>
