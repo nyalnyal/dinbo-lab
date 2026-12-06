@@ -603,7 +603,7 @@ function chrome(){
   $$('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];e.innerHTML=typeof v==='function'?v(nq):v});
 }
 function home(){
-  $('#heroimg').innerHTML=`<img src="img/hero-workshop.jpg" alt="DINBO workshop"><span class="cap">${T[lang].heroCap}</span>`;
+  $('#heroimg').innerHTML=`<img src="hero-workshop.jpg" alt="DINBO workshop"><span class="cap">${T[lang].heroCap}</span>`;
   const g=(i)=>filt!=='all'&&F[i].st!==filt?'gone':'';
   $('#tiles').innerHTML=[fileTile(0,g(0)),fileTile(1,g(1)),imgTile(2,'r2'),fileTile(2,g(2)),fileTile(3,g(3)),imgTile(0,'r2'),quoteTile(),imgTile(3,''),studyTile()].join('');
   $('#qrows').innerHTML=rows();
