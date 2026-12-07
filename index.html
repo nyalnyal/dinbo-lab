@@ -647,6 +647,15 @@ html body,html body *:not(svg):not(svg *){font-family:var(--sans)!important;font
  .pc.on{height:auto!important}.pc.on .pv{flex:none;height:260px}
  .intro,.sh{padding-top:var(--s6)!important}.sh,.ft{margin-top:var(--s7)!important}
 }
+
+/* intro: normal reading rhythm, not double-spaced */
+.intro .b p{line-height:1.8!important;margin:0 0 var(--s3)!important}
+.intro .b p.end{margin-top:var(--s4)!important}
+
+/* one paragraph rhythm everywhere: body 17px, line-height 1.8, 16px between paragraphs */
+.mail p,.fbody .desc,.sh p,.sb-h,.clip .qt,.sb-q li,.ql li{line-height:1.8!important}
+.mail p{margin:0 0 var(--s3)!important}
+.fbody .desc+.desc{margin-top:var(--s3)!important}
 </style>
 </head>
 <body>
@@ -876,7 +885,7 @@ const LK=['m1','r1','m2','m3'];
 
 const T={
  ko:{heroSub:'가구를 만드는 과정에서 생긴 생각, 질문, 그리고 대화.',
-  introBody:'<p>우리는 가구를 만듭니다. 하지만 무언가를 만들기 전에, 먼저 질문을 던집니다.</p><p>인간의 신체와 편안함, 비례와 소재, 그리고 우리가 살아가는 공간에 대하여.</p><p>어떤 질문은 대화로 이어졌고, 어떤 질문은 또 다른 질문을 낳았습니다. 여전히 답을 기다리는 질문들도 있습니다.</p><p>이곳은 우리가 알아가고자 하는 것들에 대한 작고 사적인 기록입니다.</p><p class="end">편하게 둘러보세요.</p>',
+  introBody:'<p>우리는 가구를 만듭니다. 하지만 무언가를 만들기 전에, 먼저 질문을 던집니다. 인간의 신체와 편안함, 비례와 소재, 그리고 우리가 살아가는 공간에 대하여.</p><p>어떤 질문은 대화로 이어졌고, 어떤 질문은 또 다른 질문을 낳았습니다. 여전히 답을 기다리는 질문들도 있습니다. 이곳은 우리가 알아가고자 하는 것들에 대한 작고 사적인 기록입니다.</p><p class="end">편하게 둘러보세요.</p>',
   sb:{k:'편지에서 꺼낸 질문',more:'— 편지에는 이 질문이 나오기까지의 이야기가 더 있어요.',hint:(w,r,wt)=>wt?`${w}에게 보낸 편지 속 질문들이에요. 아직 답장을 기다리는 이 편지를 처음부터 끝까지 읽어보세요.`:`${w}와 주고받은 편지에서 꺼낸 질문들이에요. 질문이 나온 맥락${r?'과 교수님의 실제 답장':''}을 편지 원문 그대로 읽어보세요.`,cta:'편지 원문 읽기 →'},openFile:'파일 열기 →',vFiles:'질문 파일 6개',vAll:n=>`질문 전체 ${n}개`,lv1:'질문 제목과 짧은 설명만 둘러보기. 30초–1분.',lv2:'질문의 배경, 전문가의 실제 의견, 참고 자료와 원문 읽기. 3–5분 이상.',
   pick:'무엇을 볼지 모르겠다면, 질문 하나를 골라드릴게요',
   filesNote:'001–004는 신관섭 교수에게 보낸 편지에서, 005–006은 배병길 건축가에게 보낸 질문에서 시작되었습니다.',
@@ -891,7 +900,7 @@ const T={
   heroCap:'작업대 위의 등받이, 2026',studyIntro:'KAKU, KOBO, LINO. 같은 몸을 받치지만, 좌판과 등받이가 만나는 각도는 모두 다릅니다.',studyNote:'실루엣과 치수는 DINBO 3D 모델(GLB)을 정측면으로 투영해 얻었습니다. 단위 mm, 좌고는 좌판 앞쪽 윗면 기준입니다.',tgs:{hl:'좌판·등받이',an:'각도',fg:'사람 앉히기',dm:'치수'},modes:{side:'나란히',over:'겹쳐 보기'},m:{w:'폭 W',d:'깊이 D',h:'높이 H',sh:'좌고 SH',open:'좌판–등받이 각도',seat:'좌판 기울기',back:'등받이 기울기',sd:'좌판 깊이'},ovNote:'엉덩이가 닿는 지점을 기준으로 세 의자의 좌판과 등받이를 겹쳤습니다.',trNote:'건축가에게 보낸 편지의 영문은 STUDIO VEIN의 번역 초안입니다.',
   r:{field:'주제',id:'기록 번호',spec:'표본',method:'방법',glb:'3D 모델(GLB) 측면 투영',with:'질문 상대',letters:'편지',qs:'질문 수',status:'상태',s1:'관찰'},strip:(a,b,c)=>`파일 <b>${a}</b> · 질문 <b>${b}</b> · 답을 기다리는 파일 <b>${c}</b>`,from:'보낸 사람',to:'받는 사람',pickA:'다른 질문',rel:'관련 레퍼런스',srcAll:'편지 전체',notyet:'아직 답장이 없습니다'},
  en:{heroSub:'Thoughts, questions, and conversations in the making of furniture.',
-  introBody:'<p>We make furniture. But before we make things, we ask questions.</p><p>About bodies, comfort, proportions, materials, and the spaces we live in.</p><p>Some questions led to conversations. Some led to further questions. Others are still waiting for answers.</p><p>Consider this a small collection of things we’re trying to figure out.</p><p class="end">Feel free to look around.</p>',
+  introBody:'<p>We make furniture. But before we make things, we ask questions. About bodies, comfort, proportions, materials, and the spaces we live in.</p><p>Some questions led to conversations. Some led to further questions. Others are still waiting for answers. Consider this a small collection of things we’re trying to figure out.</p><p class="end">Feel free to look around.</p>',
   sb:{k:'Questions taken from the letters',more:'— The letters hold the story of how these questions came about.',hint:(w,r,wt)=>wt?`These questions come from a letter to ${w}. It is still waiting for a reply. Read it in full.`:`These questions come from letters exchanged with ${w}. Read the full letters${r?', including his actual reply,':''} to see where they came from.`,cta:'Read the original letters →'},openFile:'Open file →',vFiles:'6 question files',vAll:n=>`All ${n} questions`,lv1:'Only the question titles and short notes. 30 seconds to a minute.',lv2:'The background, the expert’s real words, the references and the original letters. Three to five minutes, or more.',
   pick:'Not sure where to start? Let us pick a question for you',
   filesNote:'Files 001–004 began in letters to Professor Kwanseop Shin; 005–006 in questions sent to architect Byung-gil Bae.',
