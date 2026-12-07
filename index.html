@@ -561,6 +561,10 @@ html body,html body *:not(svg):not(svg *){font-family:var(--sans)!important;font
  #tgs{flex-wrap:wrap;gap:4px 16px}
 }
 @media(max-width:760px){.sh{grid-template-columns:1fr!important;gap:10px!important}}
+
+/* panels: height follows the width too, so tall screens don't stretch into empty space */
+@media(min-width:901px){.pc .pv{top:24px!important;bottom:200px!important}}
+@media(min-width:901px){.pn{height:clamp(500px,min(calc(100svh - 160px),52vw),660px)!important;min-height:0!important}}
 </style>
 </head>
 <body>
