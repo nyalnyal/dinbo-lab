@@ -1098,7 +1098,7 @@ function hold(){pHeld=true;$('#pn').classList.add('held');clearInterval(pTimer);
 function home(){panels();
   const t=T[lang];
   $('#stripN').innerHTML=t.strip('06',nq,String(F.filter(f=>f.st==='waiting').length).padStart(2,'0'));
-  $('#heroimg').innerHTML=`<img src="process-backrest.jpg" alt="Curved backrests in black-stained ash on the workbench">`;
+  $('#heroimg').innerHTML=`<img src="process-tools.jpg" alt="Hand tools hanging on the workshop wall">`;
   $('#tiles').innerHTML=F.map((f,i)=>fileRow(i)).join('');
   $('#qrows').innerHTML=rows();
   $('#tiles').hidden=view!=='grid';$('#qrows').hidden=view!=='list';
