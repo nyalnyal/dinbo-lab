@@ -564,7 +564,89 @@ html body,html body *:not(svg):not(svg *){font-family:var(--sans)!important;font
 
 /* panels: height follows the width too, so tall screens don't stretch into empty space */
 @media(min-width:901px){.pc .pv{top:24px!important;bottom:200px!important}}
-@media(min-width:901px){.pn{height:clamp(500px,min(calc(100svh - 160px),52vw),660px)!important;min-height:0!important}}
+@media(min-width:901px){.pn{height:clamp(540px,min(calc(100svh - 140px),58vw),720px)!important;min-height:0!important}}
+
+/* =====================================================================
+   SPACING SYSTEM — 8px base. Only these steps are used:
+   S1 4 · S2 8 · S3 16 · S4 24 · S5 32 · S6 48 · S7 72 · S8 96
+   label → title            S2  8
+   title → Korean subtitle   S2  8
+   subtitle → body           S4  24
+   paragraph → paragraph     S3  16   (intro text: S4 24)
+   body → quote block        S5  32
+   quote → quote             S4  24
+   drawing → title           S4  24   (every thumbnail, same gap)
+   block → next block        S6  48
+   section → section         S8  96
+   Drawings sit on their floor line at the bottom of the frame, so 001–006 line up.
+   ===================================================================== */
+:root{--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:72px;--s8:96px}
+/* home: title band and panels */
+.pn-h{padding:var(--s5) 0 var(--s4)!important}
+@media(min-width:901px){
+ .pc{display:flex!important;flex-direction:column;padding:var(--s4)!important}
+ .pc .pv{position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;flex:1 1 0;min-height:0;margin:0 0 var(--s4)!important;transform:none!important}
+ .pc .pv svg{position:absolute;inset:0;width:100%;height:100%}
+ .pc .q{position:static!important;height:128px;margin:0 0 var(--s5)!important;overflow:hidden}
+ .pc .nm{position:static!important;margin-top:auto}
+ .pc:not(.on) .pv,.pc:not(.on) .q{display:none!important}
+ .pc.on .pv{animation:fin .5s ease-out both}
+ .pc.on .q{animation:fin .5s .1s ease-out both}
+}
+.pc .q span{margin-top:var(--s2)!important}
+.pc .q i{margin-top:var(--s3)!important}
+.pc .nm small{margin-bottom:var(--s1)!important}
+/* home: intro */
+.intro{padding-top:var(--s8)!important;margin:0!important}
+.intro .lab{display:block;margin-bottom:var(--s2)}
+.intro h2{margin:0!important}
+.intro .kt{margin-top:var(--s2)!important}
+.intro .img{margin-top:var(--s5)!important}
+.intro .b p{margin:0 0 var(--s4)!important}
+.intro .b p.end{margin-top:var(--s5)!important}
+/* sections */
+.sh{margin-top:var(--s8)!important;padding:var(--s3) 0 0!important;row-gap:var(--s2)!important}
+.ctl{margin:var(--s5) 0 var(--s4)!important}
+.ch .nm{margin-top:var(--s3)!important}
+.ch dl{margin-top:var(--s2)!important}
+.ft{margin-top:var(--s8)!important;padding:var(--s4) 0 var(--s6)!important}
+/* file page */
+.back{margin-top:var(--s3)}
+.fa-head{padding-top:var(--s5)!important}
+.fa-head .fa-t .code{margin-bottom:var(--s2)!important}
+.fa-head .fa-k{margin-top:var(--s2)!important}
+.fbody{padding-top:var(--s6)!important;row-gap:var(--s5)}
+.fbody .lead{margin:0!important}
+.fbody .desc{margin-top:var(--s3)!important}
+.arch{margin-top:var(--s5)!important}
+.clip+.clip{margin-top:var(--s4)!important}
+.clip .src{margin-top:var(--s2)!important}
+.sn{margin:var(--s6) 0 var(--s2)!important}
+.sbx{margin-top:var(--s7)!important;padding:var(--s4) 0 var(--s5)!important}
+.sb-q{margin-top:var(--s3)!important}
+.sb-q li{padding:var(--s3) 0!important}
+.sb-more{margin-top:var(--s3)!important}
+.sb-r{gap:var(--s4)!important}
+.relh{margin:var(--s7) 0 var(--s4)!important}
+.endnav{padding:var(--s6) 0 var(--s7)!important}
+/* cards (related questions): same order of gaps as the panels */
+.fa-list{gap:var(--s6) var(--s5)!important}
+.fa-it .fa-t .code{margin-bottom:var(--s2)!important}
+.fa-it .fa-k{margin-top:var(--s1)!important}
+.fa-fig{margin-top:var(--s3)!important}
+.fa-fig svg{inset:var(--s4)!important;width:calc(100% - 48px)!important;height:calc(100% - 48px)!important}
+.fig2 .plate svg{inset:var(--s5)!important;width:calc(100% - 64px)!important;height:calc(100% - 64px)!important}
+@media(max-width:900px){
+ .pc{display:flex!important;flex-direction:column;padding:var(--s3) max(24px,3vw)!important}
+ .pn-h{padding:var(--s5) max(24px,3vw) var(--s4)!important}
+ .pc .nm{position:static!important;order:-1;margin:0 0 var(--s3)!important}
+ .pc .pv{position:relative!important;inset:auto!important;flex:1 1 0;min-height:0;margin:0 0 var(--s4)!important}
+ .pc .pv svg{position:absolute;inset:0;width:100%;height:100%}
+ .pc .q{position:static!important;margin:0 0 var(--s4)!important}
+ .pc:not(.on) .pv,.pc:not(.on) .q{display:none!important}
+ .pc.on{height:auto!important}.pc.on .pv{flex:none;height:260px}
+ .intro,.sh{padding-top:var(--s6)!important}.sh,.ft{margin-top:var(--s7)!important}
+}
 </style>
 </head>
 <body>
@@ -942,13 +1024,19 @@ function chairSVG(c,fl,vb){const g=fl||tg,m=meas(c),J=c.S1,r=130;
     <path d="M${a0[0]},${a0[1]}A${r},${r} 0 0 ${cr>0?1:0} ${a1[0]},${a1[1]}"/><text x="${lab[0]}" y="${lab[1]}" text-anchor="middle">${Math.round(m.open)}°</text></g>
    <g class="fig"><path d="M${Ft[0]},${Ft[1]}L${K[0]},${K[1]}L${H[0]},${H[1]}L${Sh[0]},${Sh[1]}"/><circle cx="${Hd[0]}" cy="${Hd[1]}" r="95"/></g></svg>`}
 function overSVG(){const r=c=>`translate(${-c.S1[0]},${-c.S1[1]})`;
-  return `<svg viewBox="-540 -440 840 560" role="img" aria-label="Seats and backs overlaid">
+  return `<svg viewBox="-540 -440 840 510" role="img" aria-label="Seats and backs overlaid">
    <circle cx="0" cy="0" r="14" fill="var(--ink)"/><text x="26" y="70" font-family=""Helvetica Neue",Helvetica,Arial,Noto Sans KR,sans-serif" font-size="30" fill="var(--mute)">hip</text>
    ${CH.map(c=>`<g transform="${r(c)}"><path d="${c.seat}" fill="${c.col}" fill-opacity=".6" stroke="var(--ink)" stroke-width="4"/><path d="${c.back}" fill="${c.col}" fill-opacity=".6" stroke="var(--ink)" stroke-width="4"/></g>`).join('')}</svg>`}
 const chairBox=(c,f)=>{const w=f.fg?260:0;return[Math.min(c.SF-(f.dm?220:90),c.S0[0]-w)-20,-Math.max(c.H,f.fg?c.SH+760:0)-(f.dm?220:110),0,0]};
+
+/* 005 Space: the three chairs far apart on one floor line, mostly empty room.
+   006 Time: one chair repeated, fading back like time passing. */
+const chG=(c,x,op)=>`<g transform="translate(${x},0)" opacity="${op}">${c.frame.map(d=>`<path class="fr" fill-rule="evenodd" d="${d}"/>`).join('')}<path class="pt" fill-rule="evenodd" d="${c.seat}"/><path class="pt" fill-rule="evenodd" d="${c.back}"/></g>`;
+function spaceSVG(){const [k,o,l]=CH;return `<svg class="sv hl" viewBox="-900 -1500 3600 1540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three chairs far apart in an empty room"><line class="floor" x1="-900" y1="0" x2="2700" y2="0"/>${chG(k,-450,1)}${chG(o,1000,1)}${chG(l,2250,1)}</svg>`}
+function timeSVG(){const c=CH[1];return `<svg class="sv hl" viewBox="-560 -1250 2900 1290" preserveAspectRatio="xMidYMid meet" role="img" aria-label="One chair repeated, fading"><line class="floor" x1="-560" y1="0" x2="2340" y2="0"/>${chG(c,0,.2)}${chG(c,880,.5)}${chG(c,1760,1)}</svg>`}
 function fileVis(f,big){
   if(f.v.over)return overSVG();
-  if(f.v.blk)return `<div class="blk"><span class="lab">${f.st==='waiting'?(lang==='en'?'Unanswered':'답을 기다리는 중'):''}</span><p>${esc(f.q[lang])}</p><span class="lab">${lang==='en'?'To':'받는 사람'}: ${esc(f.with[lang])}</span></div>`;
+  if(f.v.blk)return `<div class="blk"><span class="lab"></span><p>${esc(f.q[lang])}</p><span class="lab">${lang==='en'?'To':'받는 사람'}: ${esc(f.with[lang])}</span></div>`;
   const c=CH.find(x=>x.k===f.v.c),fl=Object.assign({hl:1},f.v.f),b=chairBox(c,fl);b[2]=c.xmax+(fl.dm?240:110)-b[0];b[3]=-b[1]+40;
   return chairSVG(c,fl,b)}
 function study(){const t=T[lang];
@@ -992,8 +1080,9 @@ function panels(){const t=T[lang];
   $$('#pnRow .pc').forEach(b=>{const i=+b.dataset.p;
     b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){hold();setP(i)}});
     b.addEventListener('click',()=>{hold();if(pAct===i)open(i);else setP(i)})});
-  setP(pAct)}
+  floorAlign($('#pnRow'));setP(pAct)}
 let pAct=0,pTimer=null,pHeld=false;
+function floorAlign(root){(root||document).querySelectorAll('.pc .pv svg,.fa-fig svg,.fig2 .plate svg').forEach(s=>s.setAttribute('preserveAspectRatio','xMidYMax meet'))}
 function setP(i){pAct=i;$$('#pnRow .pc').forEach(b=>b.classList.toggle('on',+b.dataset.p===i))}
 function cycle(){clearInterval(pTimer);pHeld=false;const p=$('#pn');if(p)p.classList.remove('held');pTimer=setInterval(()=>{if(!pHeld&&cur<0)setP((pAct+1)%F.length)},6000)}
 function hold(){pHeld=true;$('#pn').classList.add('held');clearInterval(pTimer);clearTimeout(hold.t);hold.t=setTimeout(cycle,20000)}
@@ -1045,7 +1134,7 @@ function detail(){
   $('#bk').addEventListener('click',back);$('#ba').addEventListener('click',back);
   $('#rnd').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*F.length)}while(i===cur);open(i)});
   const od=()=>openDoc({keys:f.src,title:f.name,file:cur,marks:f.ex.map(e=>e.ko),marksEn:f.ex.map(e=>e.en)});$('#srcb').addEventListener('click',od);$('#sbx .sb-q').addEventListener('click',od);
-  $$('#det .fa-list [data-f]').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.f)));
+  $$('#det .fa-list [data-f]').forEach(b=>b.addEventListener('click',()=>open(+b.dataset.f)));floorAlign($('#det'));
 }
 /* Browser / mouse back button: every file page and source document is a history entry */
 const st0=()=>history.state||{};
